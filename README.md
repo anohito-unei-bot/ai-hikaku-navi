@@ -1,5 +1,7 @@
 # AI比較ナビ
 
+https://ai-hikaku-navi.ai-hikaku.workers.dev/
+
 ChatGPT・Claude・Claude Duet・Grok・Grok Bot・DeepSeek・Gemini のアップデート履歴、料金比較、AIニュースをまとめたサイト（日本語・English・中文・한국어）。
 
 ## 公開のしくみ
