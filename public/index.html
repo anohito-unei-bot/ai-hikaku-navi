@@ -97,6 +97,7 @@ nav a[aria-current=page]{color:var(--pu);border-color:var(--pu);font-weight:700}
 .tile{position:relative;border:0;background:#fff;border-radius:16px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 6px 16px -10px rgba(40,20,120,.35);transition:transform .15s}
 .tile:hover{transform:translateY(-3px)}
 .gl{position:relative;overflow:hidden;width:clamp(44px,5.2vw,64px);aspect-ratio:1;border-radius:16px;display:grid;place-items:center;color:#fff;font:800 clamp(16px,2.1vw,25px)/1 "M PLUS 1p",sans-serif;background:var(--c);box-shadow:inset 0 -6px 12px rgba(0,0,0,.15),inset 0 4px 8px rgba(255,255,255,.35)}
+.gl[data-ai=chatgpt]{background:#fff;color:#111;border:2.5px solid #111;box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.9)}
 .gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 .tile span{font-weight:700;font-size:clamp(12px,1.05vw,15px);line-height:1.25;text-align:center}
 .tile i{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#ff5c8a;border-radius:999px;padding:0 6px}
@@ -153,13 +154,17 @@ nav a[aria-current=page]{color:var(--pu);border-color:var(--pu);font-weight:700}
 .nc{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:0 8px 20px -16px rgba(40,20,120,.4)}
 .th{border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font:800 26px/1 "M PLUS 1p",sans-serif;background:var(--tg);position:relative;overflow:hidden}
 .th::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent)}
+.th-ai{background:var(--c);border-radius:16px;padding:8px 6px;font:800 clamp(12px,3.4vw,16px)/1.2 "M PLUS 1p",sans-serif;text-align:center;letter-spacing:-.03em;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 4px 8px rgba(255,255,255,.25)}
+.th-ai::after{content:none}
+.th-ai span{max-width:100%;padding:0 2px;overflow-wrap:anywhere}
+.th-ai[data-ai=chatgpt]{background:#fff;color:#111;border:2.5px solid #111;box-shadow:0 1px 2px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.9)}
 .nc .meta{font-size:12px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .nc .cat{color:var(--pu);font-weight:700}
 .nc h3{font-size:15.5px;line-height:1.5;margin:4px 0}
 .nc p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .badge{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
 .new{background:#ff5c8a;color:#fff}.plan{border:1px solid var(--pu);color:var(--pu)}
-@media(max-width:420px){.nc{grid-template-columns:96px minmax(0,1fr)}}
+@media(max-width:420px){.nc{grid-template-columns:108px minmax(0,1fr)}.th-ai{font-size:13px}}
 .page{padding-block:clamp(22px,3vw,36px) 50px}
 .ph h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
 .ph p{margin:0;color:var(--mute);max-width:60em}
@@ -375,7 +380,7 @@ const AIS=[
  {id:'deepseek',name:'DeepSeek',gl:'D',maker:'DeepSeek',c:'#4d6bfe',url:'https://api-docs.deepseek.com/quick_start/pricing',plans:[
   [L('チャット','Chat','聊天','채팅'),L('無料','Free','免费','무료'),L('Web・アプリ','Web and app','网页和应用','웹·앱')],
   ['API',L('従量課金','Pay as you go','按量付费','종량제'),L('時間帯で料金が変わる','Price varies by time of day','按时段计价','시간대별 요금')]]},
- {id:'gemini',name:'Gemini',gl:'G',maker:'Google',c:'#4b7bf5',url:'https://one.google.com/about/google-ai-plans/',plans:[
+ {id:'gemini',name:'Gemini',gl:'G',maker:'Google',c:'#1a8f4e',url:'https://one.google.com/about/google-ai-plans/',plans:[
   ['Free','$0',L('Gemini 4 Hydrogenが使える','Includes Gemini 4 Hydrogen','可用Gemini 4 Hydrogen','Gemini 4 Hydrogen 사용')],
   ['AI Plus','$7.99',L('ストレージ200GB','200 GB storage','200GB存储','저장공간 200GB')],
   ['AI Pro','$19.99',L('Gemini 4 Neonが使える','Includes Gemini 4 Neon','可用Gemini 4 Neon','Gemini 4 Neon 사용')],
@@ -444,25 +449,26 @@ const UPDATES=[
 ];
 
 /* ===================== ニュース ===================== */
+// [日付, カテゴリ, {ja:[見出し,本文], en:[...], zh:[...], ko:[...]}, 情報元URL, 予定なら1, 特定のAIならid（chatgpt / claude / grok など。特定できないときは書かない）]
 const CAT={device:[L('デバイス','Devices','设备','디바이스'),'linear-gradient(135deg,#3b5bfd,#a54dff)','AR'],newai:[L('新AI','New AI','新AI','새 AI'),'linear-gradient(135deg,#1a1450,#5a3dff 70%,#38c6ff)','AI'],
  service:[L('新サービス','Services','新服务','새 서비스'),'linear-gradient(135deg,#7c4dff,#ff7ab6)','NEW'],price:[L('料金','Pricing','价格','요금'),'linear-gradient(135deg,#ffb347,#ff5c8a)','$'],topic:[L('話題','Trending','热议','화제'),'linear-gradient(135deg,#16132b,#6a4dff)','!?']};
 const NEWS=[
 ['2026-12-10','device',{ja:['Gemini搭載AIグラス「Intelligent Eyewear」発売へ','GoogleとSamsungのスマートグラスが米国・韓国で発売。395ドル（約63,200円）から。翻訳や撮影に対応。日本発売は未定。'],en:['Gemini-powered Intelligent Eyewear goes on sale','Google and Samsung smart glasses launch in the US and Korea from $395, with translation and photos.'],zh:['搭载Gemini的智能眼镜上市','谷歌与三星的智能眼镜在美国和韩国开售，395美元起，支持翻译和拍摄。'],ko:['Gemini 탑재 AI 글래스 출시','구글·삼성 스마트 글래스가 미국·한국에서 395달러부터 출시, 번역·촬영 지원.']},'https://www.watch.impress.co.jp/docs/news/2156222.html',1],
-['2026-12-11','service',{ja:['ChatGPTの旧ボイスモードが終了','音声はGPT-Liveに一本化されます。'],en:['ChatGPT retires old voice modes','Voice moves fully to GPT-Live.'],zh:['ChatGPT旧语音模式结束','语音统一为GPT-Live。'],ko:['ChatGPT 구 음성 모드 종료','음성이 GPT-Live로 통합됩니다.']},'https://openai.com/fr-FR/products/release-notes/',1],
-['2026-12-07','service',{ja:['Cursorの呼び出し名が「@Build」に','Grok Buildへの改名に伴い、SlackやGitHubでの呼び方が変わります。'],en:['@Cursor becomes @Build today','After the Grok Build rename, Slack and GitHub mentions change.'],zh:['@Cursor今日起改为@Build','更名Grok Build后，Slack和GitHub中的提及方式改变。'],ko:['@Cursor가 오늘부터 @Build로','Grok Build 개명에 따라 Slack·GitHub 호출이 바뀝니다.']},'https://letsdatascience.com/news/spacexsi-renames-cursor-as-grok-build-rewrites-agents-window-3a1a7912'],
-['2026-12-01','price',{ja:['Gemini 4 Carbon、API料金が倍に','導入割引が終わり、入力$4・出力$20に。'],en:['Gemini 4 Carbon API price doubles','Intro discount ends: $4 input / $20 output.'],zh:['Gemini 4 Carbon API价格翻倍','优惠结束，输入$4、输出$20。'],ko:['Gemini 4 Carbon API 요금 2배','할인 종료, 입력 $4·출력 $20.']},'https://androidheadlines.com/2026/11/google-gemini-4-neon-release-pricing-features.html'],
+['2026-12-11','service',{ja:['ChatGPTの旧ボイスモードが終了','音声はGPT-Liveに一本化されます。'],en:['ChatGPT retires old voice modes','Voice moves fully to GPT-Live.'],zh:['ChatGPT旧语音模式结束','语音统一为GPT-Live。'],ko:['ChatGPT 구 음성 모드 종료','음성이 GPT-Live로 통합됩니다.']},'https://openai.com/fr-FR/products/release-notes/','chatgpt',1],
+['2026-12-07','service',{ja:['Cursorの呼び出し名が「@Build」に','Grok Buildへの改名に伴い、SlackやGitHubでの呼び方が変わります。'],en:['@Cursor becomes @Build today','After the Grok Build rename, Slack and GitHub mentions change.'],zh:['@Cursor今日起改为@Build','更名Grok Build后，Slack和GitHub中的提及方式改变。'],ko:['@Cursor가 오늘부터 @Build로','Grok Build 개명에 따라 Slack·GitHub 호출이 바뀝니다.']},'https://letsdatascience.com/news/spacexsi-renames-cursor-as-grok-build-rewrites-agents-window-3a1a7912','grok'],
+['2026-12-01','price',{ja:['Gemini 4 Carbon、API料金が倍に','導入割引が終わり、入力$4・出力$20に。'],en:['Gemini 4 Carbon API price doubles','Intro discount ends: $4 input / $20 output.'],zh:['Gemini 4 Carbon API价格翻倍','优惠结束，输入$4、输出$20。'],ko:['Gemini 4 Carbon API 요금 2배','할인 종료, 입력 $4·출력 $20.']},'https://androidheadlines.com/2026/11/google-gemini-4-neon-release-pricing-features.html','gemini'],
 ['2026-12-01','topic',{ja:['オックスフォードの今年の言葉は「slopaganda」','AIの低品質コンテンツ（slop）とプロパガンダを合わせた造語。'],en:['Oxford word of the year: “slopaganda”','A blend of AI slop and propaganda.'],zh:['牛津年度词汇：“slopaganda”','由AI垃圾内容与宣传组合而成。'],ko:['옥스퍼드 올해의 단어 “slopaganda”','AI 저품질 콘텐츠와 프로파간다의 합성어.']},'https://aiweekly.co/ai-news-today/edition/2026-12-01'],
-['2026-11-30','service',{ja:['SpaceX、Cursorを「Grok Build」に統合','買収したエディタを自社ブランドに。反応は約3倍速く。'],en:['SpaceX turns Cursor into Grok Build','The acquired editor is rebranded and about 3× faster.'],zh:['SpaceX将Cursor整合为Grok Build','收购的编辑器改用自有品牌，响应约快3倍。'],ko:['SpaceX, Cursor를 Grok Build로 통합','인수한 에디터를 자사 브랜드로, 약 3배 빨라짐.']},'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'],
-['2026-11-18','newai',{ja:['Google「Gemini 4 Neon」を公開','Carbonより安い、日常の難しい作業向けモデル。'],en:['Google launches Gemini 4 Neon','Cheaper than Carbon, for everyday hard tasks.'],zh:['谷歌发布Gemini 4 Neon','比Carbon便宜，适合日常复杂任务。'],ko:['구글 Gemini 4 Neon 공개','Carbon보다 저렴한 일상용 모델.']},'https://blog.google/intl/en-in/products/introducing-gemini-4-neon/'],
-['2026-11-17','newai',{ja:['OpenAI「GPT-6.2 Astra / Sol」','AstraのAPI料金を2割下げて登場。'],en:['OpenAI GPT-6.2 Astra / Sol','Astra arrives with a 20% API price cut.'],zh:['OpenAI GPT-6.2 Astra / Sol','Astra API价格下调20%。'],ko:['OpenAI GPT-6.2 Astra / Sol','Astra API 요금 20% 인하.']},'https://letsdatascience.com/news/openai-launches-gpt-62-astra-frontier-model-and-gpt-62-sol-ccad09ba'],
-['2026-11-11','newai',{ja:['「Grok Bot 1.0」正式公開','チームで共有し、会議にも参加するAIの同僚。'],en:['Grok Bot 1.0 launches','A shareable AI teammate that joins meetings.'],zh:['Grok Bot 1.0正式发布','可团队共享并参加会议的AI同事。'],ko:['Grok Bot 1.0 정식 공개','회의에도 참여하는 공유형 AI 동료.']},'https://cryptobriefing.com/grok-bot-1-0-slack-video-calls/'],
-['2026-11-09','newai',{ja:['Anthropic「Claude Fable 5.2 / Mythos 5.2」','最上位モデルを更新し、API料金も引き下げ。'],en:['Anthropic Claude Fable 5.2 / Mythos 5.2','Top models updated with a lower API price.'],zh:['Anthropic Claude Fable 5.2 / Mythos 5.2','更新顶级模型并下调API价格。'],ko:['Anthropic Claude Fable 5.2 / Mythos 5.2','최상위 모델 갱신, API 요금 인하.']},'https://appscribed.com/?p=25483'],
-['2026-10-21','service',{ja:['先回りして動くAI「Claude Duet」','頼まれる前に準備し、必要なときだけ連絡してくる新アプリ。'],en:['Claude Duet: AI that acts first','A new app that prepares work and reaches out when needed.'],zh:['主动行动的AI“Claude Duet”','提前准备、需要时主动联系的新应用。'],ko:['먼저 움직이는 AI “Claude Duet”','미리 준비하고 필요할 때 연락하는 새 앱.']},'https://itechpost.com/articles/237623/20261022/anthropics-claude-duet-ai-agent-launch-signals-new-battle-openai-meta.htm'],
-['2026-10-12','price',{ja:['Grok・Cursor・X Premiumが一つに','「The X Subscription」は月$8から。'],en:['Grok, Cursor and X Premium bundled','The X Subscription starts at $8 a month.'],zh:['Grok、Cursor和X Premium合并订阅','The X Subscription每月8美元起。'],ko:['Grok·Cursor·X Premium 통합 구독','The X Subscription 월 8달러부터.']},'https://propakistani.pk/2026/10/13/x-launches-unified-ai-subscription-with-grok-cursor-and-x-premium/'],
-['2026-09-30','newai',{ja:['Google、次世代「Gemini 4 Argon」','サイバー防御の専門家に限定提供でスタート。'],en:['Google unveils Gemini 4 Argon','Starts with limited access for cyber defenders.'],zh:['谷歌发布Gemini 4 Argon','先向网络安全防御方限量提供。'],ko:['구글 Gemini 4 Argon 발표','사이버 방어 전문가 한정으로 시작.']},'https://axios.com/2026/09/30/google-gemini-4'],
-['2026-09-08','service',{ja:['Meta、個人向けAIエージェント「Muse」','メールや旅行予約、買い物を代行。基本無料、有料は月$20と$100。AIグラス対応予定。'],en:['Meta launches Muse personal agent','Handles email, travel and shopping. Free, with $20 and $100 plans; AI glasses coming.'],zh:['Meta推出个人AI代理Muse','代办邮件、旅行预订和购物。基本免费，付费20和100美元，将支持AI眼镜。'],ko:['메타, 개인 AI 에이전트 Muse','메일·여행 예약·쇼핑 대행. 기본 무료, 유료 20·100달러, AI 글래스 지원 예정.']},'https://www.khaleejtimes.com/business/tech/meta-muse-ai-agent-rollout'],
-['2026-09-03','newai',{ja:['OpenAI「GPT-6 Astra」で第6世代へ','PC操作やコーディングを大きく強化。'],en:['OpenAI enters GPT-6 with Astra','Big gains in computer use and coding.'],zh:['OpenAI以GPT-6 Astra进入第六代','电脑操作和编程大幅增强。'],ko:['OpenAI, GPT-6 Astra로 6세대','PC 조작·코딩 대폭 강화.']},'https://androidauthority.com/openai-launches-gpt-6-astra-3707374'],
-['2026-08-04','newai',{ja:['Grok 5は「年内」が目標','マスク氏が年内投入を表明。11月中旬時点では未公開。'],en:['Grok 5 targeted for this year','Musk said it would ship by year-end; not out as of mid-November.'],zh:['Grok 5目标年内推出','马斯克表示年内推出，截至11月中旬尚未发布。'],ko:['Grok 5는 연내 목표','머스크가 연내 출시 언급, 11월 중순 기준 미공개.']},'https://www.cometapi.com/ja/what-is-grok-5-expected-specs-features-performance/']
+['2026-11-30','service',{ja:['SpaceX、Cursorを「Grok Build」に統合','買収したエディタを自社ブランドに。反応は約3倍速く。'],en:['SpaceX turns Cursor into Grok Build','The acquired editor is rebranded and about 3× faster.'],zh:['SpaceX将Cursor整合为Grok Build','收购的编辑器改用自有品牌，响应约快3倍。'],ko:['SpaceX, Cursor를 Grok Build로 통합','인수한 에디터를 자사 브랜드로, 약 3배 빨라짐.']},'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window','grok'],
+['2026-11-18','newai',{ja:['Google「Gemini 4 Neon」を公開','Carbonより安い、日常の難しい作業向けモデル。'],en:['Google launches Gemini 4 Neon','Cheaper than Carbon, for everyday hard tasks.'],zh:['谷歌发布Gemini 4 Neon','比Carbon便宜，适合日常复杂任务。'],ko:['구글 Gemini 4 Neon 공개','Carbon보다 저렴한 일상용 모델.']},'https://blog.google/intl/en-in/products/introducing-gemini-4-neon/','gemini'],
+['2026-11-17','newai',{ja:['OpenAI「GPT-6.2 Astra / Sol」','AstraのAPI料金を2割下げて登場。'],en:['OpenAI GPT-6.2 Astra / Sol','Astra arrives with a 20% API price cut.'],zh:['OpenAI GPT-6.2 Astra / Sol','Astra API价格下调20%。'],ko:['OpenAI GPT-6.2 Astra / Sol','Astra API 요금 20% 인하.']},'https://letsdatascience.com/news/openai-launches-gpt-62-astra-frontier-model-and-gpt-62-sol-ccad09ba','chatgpt'],
+['2026-11-11','newai',{ja:['「Grok Bot 1.0」正式公開','チームで共有し、会議にも参加するAIの同僚。'],en:['Grok Bot 1.0 launches','A shareable AI teammate that joins meetings.'],zh:['Grok Bot 1.0正式发布','可团队共享并参加会议的AI同事。'],ko:['Grok Bot 1.0 정식 공개','회의에도 참여하는 공유형 AI 동료.']},'https://cryptobriefing.com/grok-bot-1-0-slack-video-calls/','grokbot'],
+['2026-11-09','newai',{ja:['Anthropic「Claude Fable 5.2 / Mythos 5.2」','最上位モデルを更新し、API料金も引き下げ。'],en:['Anthropic Claude Fable 5.2 / Mythos 5.2','Top models updated with a lower API price.'],zh:['Anthropic Claude Fable 5.2 / Mythos 5.2','更新顶级模型并下调API价格。'],ko:['Anthropic Claude Fable 5.2 / Mythos 5.2','최상위 모델 갱신, API 요금 인하.']},'https://appscribed.com/?p=25483','claude'],
+['2026-10-21','service',{ja:['先回りして動くAI「Claude Duet」','頼まれる前に準備し、必要なときだけ連絡してくる新アプリ。'],en:['Claude Duet: AI that acts first','A new app that prepares work and reaches out when needed.'],zh:['主动行动的AI“Claude Duet”','提前准备、需要时主动联系的新应用。'],ko:['먼저 움직이는 AI “Claude Duet”','미리 준비하고 필요할 때 연락하는 새 앱.']},'https://itechpost.com/articles/237623/20261022/anthropics-claude-duet-ai-agent-launch-signals-new-battle-openai-meta.htm','duet'],
+['2026-10-12','price',{ja:['Grok・Cursor・X Premiumが一つに','「The X Subscription」は月$8から。'],en:['Grok, Cursor and X Premium bundled','The X Subscription starts at $8 a month.'],zh:['Grok、Cursor和X Premium合并订阅','The X Subscription每月8美元起。'],ko:['Grok·Cursor·X Premium 통합 구독','The X Subscription 월 8달러부터.']},'https://propakistani.pk/2026/10/13/x-launches-unified-ai-subscription-with-grok-cursor-and-x-premium/','grok'],
+['2026-09-30','newai',{ja:['Google、次世代「Gemini 4 Argon」','サイバー防御の専門家に限定提供でスタート。'],en:['Google unveils Gemini 4 Argon','Starts with limited access for cyber defenders.'],zh:['谷歌发布Gemini 4 Argon','先向网络安全防御方限量提供。'],ko:['구글 Gemini 4 Argon 발표','사이버 방어 전문가 한정으로 시작.']},'https://axios.com/2026/09/30/google-gemini-4','gemini'],
+['2026-09-08','service',{ja:['Meta、個人向けAIエージェント「Muse」','メールや旅行予約、買い物を代行。基本無料、有料は月$20と$100。AIグラス対応予定。'],en:['Meta launches Muse personal agent','Handles email, travel and shopping. Free, with $20 and $100 plans; AI glasses coming.'],zh:['Meta推出个人AI代理Muse','代办邮件、旅行预订和购物。基本免费，付费20和100美元，将支持AI眼镜。'],ko:['메타, 개인 AI 에이전트 Muse','메일·여행 예약·쇼핑 대행. 기본 무료, 유료 20·100달러, AI 글래스 지원 예정.']},'https://www.khaleejtimes.com/business/tech/meta-muse-ai-agent-rollout','muse'],
+['2026-09-03','newai',{ja:['OpenAI「GPT-6 Astra」で第6世代へ','PC操作やコーディングを大きく強化。'],en:['OpenAI enters GPT-6 with Astra','Big gains in computer use and coding.'],zh:['OpenAI以GPT-6 Astra进入第六代','电脑操作和编程大幅增强。'],ko:['OpenAI, GPT-6 Astra로 6세대','PC 조작·코딩 대폭 강화.']},'https://androidauthority.com/openai-launches-gpt-6-astra-3707374','chatgpt'],
+['2026-08-04','newai',{ja:['Grok 5は「年内」が目標','マスク氏が年内投入を表明。11月中旬時点では未公開。'],en:['Grok 5 targeted for this year','Musk said it would ship by year-end; not out as of mid-November.'],zh:['Grok 5目标年内推出','马斯克表示年内推出，截至11月中旬尚未发布。'],ko:['Grok 5는 연내 목표','머스크가 연내 출시 언급, 11월 중순 기준 미공개.']},'https://www.cometapi.com/ja/what-is-grok-5-expected-specs-features-performance/','grok']
 ];
 
 const API=[['GPT-6.2 Astra','chatgpt',8,40],['Claude Fable 5.2','claude',8,40],['Claude Opus 5.5','claude',4,20],['Gemini 4 Carbon','gemini',4,20],['Gemini 4 Neon','gemini',3,15],['GPT-6.2 Sol','chatgpt',2,10],['Gemini 4 Hydrogen','gemini',1.5,7.5],['Grok 4.6 (<200K)','grok',2,6],['DeepSeek V4 Pro','deepseek',1.32,3.96],['DeepSeek V4.1 Flash','deepseek',0.30,1.20],['GPT-6 Luna','chatgpt',0.10,0.50],['Muse Wonder 1.0','muse',4,20],['Muse Spark 1.3','muse',1.25,4.25],['Muse Ember 1.0 (<200K)','muse',0.10,0.50]];
@@ -509,7 +515,7 @@ const money=(p,off)=>{const s=tx(p);if(lang!=='ja')return esc(s);
  if(!nums.length)return esc(s);
  const yen=nums.map(n=>n===0?'0円':fill(u('approx'),{y:yenOf(n)})).join(' / ');
  return `${esc(s)}<small class="yen">${yen}</small>`};
-const glyph=(id,gl,c)=>`<div class="gl" style="--c:${c}">${esc(gl)}${ICONS.includes(id)?`<img src="${ICON_DIR}${id}.png" alt="" loading="lazy" data-icon>`:''}</div>`;
+const glyph=(id,gl,c)=>`<div class="gl" data-ai="${esc(id)}" style="--c:${c}">${esc(gl)}${ICONS.includes(id)?`<img src="${ICON_DIR}${id}.png" alt="" loading="lazy" data-icon>`:''}</div>`;
 // 公式アイコン画像が無ければ画像を消して文字アイコンを表示
 document.addEventListener('error',e=>{if(e.target.matches&&e.target.matches('img[data-icon]'))e.target.remove()},true);
 
@@ -557,9 +563,12 @@ function card(){
   a.plans.map(p=>`<div class="pl"><strong>${esc(tx(p[0]))}</strong><span>${money(p[1],p[3])}</span>${tx(p[2])?`<em>${esc(tx(p[2]))}</em>`:''}</div>`).join('')+
   apiBox(a)+`<p class="note"><a href="${esc(a.url)}" target="_blank" rel="noopener">${u('official')}</a>・${fill(u('asOf'),{d:dfull('2026-12-07')})}</p>`;
 }
-function newsCard(n){const c=CAT[n[1]],t=tx(n[2]);
- return `<a class="nc" href="${esc(n[3])}" target="_blank" rel="noopener"><div class="th" style="--tg:${c[1]}">${c[2]}</div><div>
-  <div class="meta">${badge(n[0],n[4])}<span>${dfull(n[0])}</span><span class="cat">${esc(tx(c[0]))}</span></div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div></a>`}
+function newsAi(n){const id=typeof n[4]==='string'?n[4]:(typeof n[5]==='string'?n[5]:'');return id&&byId[id]?byId[id]:null}
+function newsSoon(n){return n[4]===1||n[5]===1}
+function newsCard(n){const c=CAT[n[1]],t=tx(n[2]),a=newsAi(n);
+ const thumb=a?`<div class="th th-ai" data-ai="${esc(a.id)}" style="--c:${a.c}"><span>${esc(a.name)}</span></div>`:`<div class="th" style="--tg:${c[1]}">${c[2]}</div>`;
+ return `<a class="nc" href="${esc(n[3])}" target="_blank" rel="noopener">${thumb}<div>
+  <div class="meta">${badge(n[0],newsSoon(n))}<span>${dfull(n[0])}</span><span class="cat">${esc(tx(c[0]))}</span></div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div></a>`}
 function news(){
  const sorted=NEWS.slice().sort((a,b)=>desc(a[0],b[0]));
  $('#homenews').innerHTML=sorted.slice(0,6).map(newsCard).join('');
