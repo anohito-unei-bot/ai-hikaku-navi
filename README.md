@@ -18,5 +18,5 @@ GitHub に push すると Cloudflare Workers が自動で公開します（`wran
 `public/icons/` に `chatgpt.png` などを置くと、文字アイコンの代わりに表示されます。
 
 ## アクセス解析
-Cloudflare Web Analytics で数えています。自分の端末では一度だけ
-`https://ai-hikaku-navi.ai-hikaku.workers.dev/?owner=on` を開くと、その端末のアクセスは数えなくなります（戻すときは `?owner=off`）。
+Cloudflare Web Analytics で数えています。画面の切り替えは `/pricing`・`/news`・`/guide`・`/compare`・`/favorites`・`/ai/chatgpt` のようなパスとして記録されます。自分の端末では一度だけ
+`https://aicomparenavi.com/?owner=on` を開くと、その端末のアクセスは数えなくなります（戻すときは `?owner=off`）。

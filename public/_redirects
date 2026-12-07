@@ -1,0 +1,15 @@
+# SPAの画面パス。200はURLを変えずに index.html を返す（再読み込み・共有用）。
+# 検索向けの正規URLは index.html の canonical（https://aicomparenavi.com/）のまま。
+/pricing    /index.html  200
+/pricing/   /index.html  200
+/news       /index.html  200
+/news/      /index.html  200
+/guide      /index.html  200
+/guide/     /index.html  200
+/compare    /index.html  200
+/compare/   /index.html  200
+/favorites  /index.html  200
+/favorites/ /index.html  200
+/home       /index.html  200
+/home/      /index.html  200
+/ai/*       /index.html  200
