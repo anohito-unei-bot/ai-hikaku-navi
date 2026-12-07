@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://aicomparenavi.com/sitemap.xml
