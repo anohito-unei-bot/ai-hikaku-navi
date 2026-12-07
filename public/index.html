@@ -272,7 +272,8 @@ footer p{margin:0 0 6px;max-width:70em}
 /* ===================== 設定 ===================== */
 const RATE=160;            // 円換算レート（1ドル＝160円）。為替が動いたらここだけ直せばOK
 const RATE_DATE='2026-12-02';
-const ICON_DIR='icons/';    // icons/chatgpt.png のように公式アイコン画像を置くと、文字アイコンの代わりに表示されます
+const ICON_DIR='icons/';    // icons/chatgpt.png のように公式アイコン画像を置き、下の ICONS に名前を足すと文字アイコンの代わりに表示されます
+const ICONS=[];             // 例：['chatgpt','claude']（置いた画像の名前だけ書く）
 
 /* ===================== 画面の文言 ===================== */
 const UI={
@@ -492,7 +493,7 @@ const money=(p,off)=>{const s=tx(p);if(lang!=='ja')return esc(s);
  if(!nums.length)return esc(s);
  const yen=nums.map(n=>n===0?'0円':fill(u('approx'),{y:yenOf(n)})).join(' / ');
  return `${esc(s)}<small class="yen">${yen}</small>`};
-const glyph=(id,gl,c)=>`<div class="gl" style="--c:${c}">${esc(gl)}<img src="${ICON_DIR}${id}.png" alt="" loading="lazy" data-icon></div>`;
+const glyph=(id,gl,c)=>`<div class="gl" style="--c:${c}">${esc(gl)}${ICONS.includes(id)?`<img src="${ICON_DIR}${id}.png" alt="" loading="lazy" data-icon>`:''}</div>`;
 // 公式アイコン画像が無ければ画像を消して文字アイコンを表示
 document.addEventListener('error',e=>{if(e.target.matches&&e.target.matches('img[data-icon]'))e.target.remove()},true);
 
@@ -590,6 +591,28 @@ $('#sres').addEventListener('click',e=>{const a=e.target.closest('a[data-ai]');i
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 renderAll();route();
 }
+</script>
+
+<script>
+/* アクセス解析（Cloudflare Web Analytics）
+   自分の端末で一度だけ「?owner=on」を付けて開くと、その端末のアクセスは数えなくなります。
+   元に戻すときは「?owner=off」。 */
+(function(){
+ var q=location.search,own=false;
+ try{
+  if(/[?&]owner=on\b/.test(q))localStorage.setItem('ai-owner','1');
+  if(/[?&]owner=off\b/.test(q))localStorage.removeItem('ai-owner');
+  own=localStorage.getItem('ai-owner')==='1';
+ }catch(e){}
+ if(/[?&]owner=(on|off)\b/.test(q))history.replaceState(null,'',location.pathname+location.hash);
+ if(own){
+  var b=document.createElement('div');b.textContent='管理者モード：この端末のアクセスは数えていません';
+  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#16132b;color:#fff;font:12px/1.4 sans-serif;padding:6px 10px;border-radius:8px;opacity:.85';
+  document.body.appendChild(b);return;
+ }
+ var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
+ s.setAttribute('data-cf-beacon','{"token":"9e8e83f5ced548eeb0ab29a93b4728e7"}');document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>
