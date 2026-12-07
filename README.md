@@ -2,7 +2,7 @@
 
 https://ai-hikaku-navi.ai-hikaku.workers.dev/
 
-ChatGPT・Claude・Claude Duet・Grok・Grok Bot・DeepSeek・Gemini のアップデート履歴、料金比較、AIニュースをまとめたサイト（日本語・English・中文・한국어）。
+ChatGPT・Claude・Claude Duet・Grok・Grok Bot・DeepSeek・Gemini・Muse のアップデート履歴、料金比較、AIニュースをまとめたサイト（日本語・English・中文・한국어）。
 
 ## 公開のしくみ
 GitHub に push すると Cloudflare Workers が自動で公開します（`wrangler.jsonc` で `public/` を配信）。

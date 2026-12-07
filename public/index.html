@@ -380,7 +380,12 @@ const AIS=[
   ['AI Plus','$7.99',L('ストレージ200GB','200 GB storage','200GB存储','저장공간 200GB')],
   ['AI Pro','$19.99',L('Gemini 4 Neonが使える','Includes Gemini 4 Neon','可用Gemini 4 Neon','Gemini 4 Neon 사용')],
   ['AI Ultra','$99.99',L('Proの5倍。Gemini 4 Carbon','5× Pro, Gemini 4 Carbon','Pro的5倍，Gemini 4 Carbon','Pro의 5배, Gemini 4 Carbon')],
-  ['AI Ultra (20x)','$200',L('Proの20倍','20× Pro','Pro的20倍','Pro의 20배')]]}
+  ['AI Ultra (20x)','$200',L('Proの20倍','20× Pro','Pro的20倍','Pro의 20배')]]},
+ {id:'muse',name:'Muse',gl:'Mu',maker:'Meta',c:'#0668e1',url:'https://www.meta.com/help/subscriptions/1021145227643680/',
+  note:L('Muse Spark搭載。Muse Wonderは今後、購読者向けから順次','Powered by Muse Spark; Muse Wonder to reach subscribers first','搭载Muse Spark，Muse Wonder将先面向订阅用户','Muse Spark 탑재, Muse Wonder는 구독자부터 순차 적용'),plans:[
+  ['Free','$0',L('使用制限あり。上限は週ごとに更新','Usage limit, refreshed weekly','有使用上限，每周刷新','사용 한도 있음, 매주 갱신')],
+  ['Power','$20',L('週5億Museトークン・電話は1日10回','500M Muse tokens/week, 10 calls/day','每周5亿Muse token，每天10次电话','주 5억 Muse 토큰, 전화 하루 10회')],
+  ['Maximum','$100',L('週30億Museトークン・電話は1日20回','3B Muse tokens/week, 20 calls/day','每周30亿Muse token，每天20次电话','주 30억 Muse 토큰, 전화 하루 20회')]]}
 ];
 const SOON=[['Copilot','Co','#2f8fe0','copilot'],['Llama','L','#0866ff','llama'],['DALL·E','DE','#3a3a3a','dalle'],['Midjourney','MJ','#5a5a5a','midjourney'],['Stable Diffusion','SD','#8b5cf6','stable-diffusion'],['Pika','P','#1f1f1f','pika'],['Leonardo AI','Le','#7b3fe4','leonardo'],['Runway','R','#111','runway'],['Canva','Ca','#00a8c8','canva'],['Notion AI','N','#2f2f2f','notion'],['Perplexity','Px','#1f8a8a','perplexity'],['Kagi','K','#f0a500','kagi'],['Character.AI','c.ai','#222','character-ai']];
 
@@ -431,7 +436,11 @@ const UPDATES=[
 ['gemini','2026-11-12',{ja:['Gemini 4 Hydrogen','日常向けの高速モデル。無料でもアプリと検索で使えます。'],en:['Gemini 4 Hydrogen','Fast everyday model, free in the app and Search.'],zh:['Gemini 4 Hydrogen','日常高速模型，免费用户也可在应用和搜索中使用。'],ko:['Gemini 4 Hydrogen','일상용 고속 모델, 무료로 앱·검색에서 사용.']},'https://www.talkandroid.com/535672-gemini-4-neon-google-ai-model/'],
 ['gemini','2026-11-10',{ja:['Gemini 4 Carbon 一般提供','Gemini 4で最も強力なモデル。AI Ultra向け。'],en:['Gemini 4 Carbon available','The most powerful Gemini 4 model, for AI Ultra.'],zh:['Gemini 4 Carbon全面开放','最强Gemini 4模型，面向AI Ultra。'],ko:['Gemini 4 Carbon 정식 제공','가장 강력한 Gemini 4, AI Ultra용.']},'https://www.talkandroid.com/535672-gemini-4-neon-google-ai-model/'],
 ['gemini','2026-09-30',{ja:['Gemini 4 Argon 発表','まずサイバー防御の専門家に先行提供。最大100万トークンを出力。'],en:['Gemini 4 Argon','First offered to cyber defenders; outputs up to 1M tokens.'],zh:['发布Gemini 4 Argon','先向网络安全防御方提供，最多输出100万token。'],ko:['Gemini 4 Argon 발표','사이버 방어 전문가에게 먼저 제공, 최대 100만 토큰 출력.']},'https://www.notebookcheck.net/Google-Gemini-4-Argon-released-1-million-output-tokens-and-a-focus-on-cybersecurity-coding-and-agentic-capabilities.1413549.0.html'],
-['gemini','2026-05-19',{ja:['AIプランを改定','$100のAI Ultraを新設し、最上位は$250から$200に値下げ。'],en:['New AI plans','New $100 AI Ultra; top plan cut from $250 to $200.'],zh:['AI方案调整','新增100美元AI Ultra，顶级方案从250美元降至200美元。'],ko:['AI 요금제 개편','100달러 AI Ultra 신설, 최상위는 250→200달러.']},'https://thenewstack.io/google-ai-ultra-pricing/?p=22823839']
+['gemini','2026-05-19',{ja:['AIプランを改定','$100のAI Ultraを新設し、最上位は$250から$200に値下げ。'],en:['New AI plans','New $100 AI Ultra; top plan cut from $250 to $200.'],zh:['AI方案调整','新增100美元AI Ultra，顶级方案从250美元降至200美元。'],ko:['AI 요금제 개편','100달러 AI Ultra 신설, 최상위는 250→200달러.']},'https://thenewstack.io/google-ai-ultra-pricing/?p=22823839'],
+['muse','2026-12-07',{ja:['Muse、EUで提供開始','EUで18歳以上が利用可能に。iOS・Android・muse.aiで使え、基本は無料です。'],en:['Muse launches in the EU','Open to adults 18+ in the EU on iOS, Android and muse.ai; free for most uses.'],zh:['Muse在欧盟上线','欧盟18岁以上用户可在iOS、Android和muse.ai使用，基本免费。'],ko:['Muse EU 출시','EU의 18세 이상이 iOS·Android·muse.ai에서 이용 가능, 기본 무료입니다.']},'https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/'],
+['muse','2026-10-23',{ja:['Muse、日本で提供開始','北米以外で初の提供地域。iOS・Android・muse.aiで使え、基本機能は無料、有料プランもあります。'],en:['Muse launches in Japan','First market outside North America, on iOS, Android and muse.ai; basics are free, paid plans available.'],zh:['Muse在日本上线','北美以外首个上线地区，支持iOS、Android和muse.ai，基础功能免费，另有付费方案。'],ko:['Muse 일본 출시','북미 외 첫 제공 지역. iOS·Android·muse.ai에서 기본 기능 무료, 유료 요금제도 있습니다.']},'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'],
+['muse','2026-10-12',{ja:['新モデル「Muse Wonder」を発表','Metaの新しい高性能モデル。まず開発者向けに公開され、Museにも購読者向けから順次載る予定です。'],en:['Muse Wonder model announced','Meta\'s new top model starts with developers and is slated to reach Muse subscribers first.'],zh:['发布新模型Muse Wonder','Meta的新旗舰模型先面向开发者开放，之后将优先登陆Muse订阅用户。'],ko:['신모델 Muse Wonder 발표','Meta의 새 고성능 모델. 개발자에게 먼저 공개되고 Muse에는 구독자부터 순차 적용될 예정입니다.']},'https://about.fb.com/news/2026/10/introducing-muse-wonder-models/'],
+['muse','2026-09-08',{ja:['Muse登場（まず米国）','Metaの個人向けAIエージェント。メールや予約などを代行し、アプリかWhatsAppで話しかけて使います。'],en:['Muse launches in the US','Meta\'s personal AI agent handles tasks like email and bookings; chat with it in the app or WhatsApp.'],zh:['Muse在美国上线','Meta的个人AI代理，可代办邮件、预订等事务，在App或WhatsApp中对话使用。'],ko:['Muse 미국 출시','Meta의 개인 AI 에이전트. 메일·예약 등을 대신 처리하며 앱이나 WhatsApp으로 대화해 씁니다.']},'https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/']
 ];
 
 /* ===================== ニュース ===================== */
@@ -456,7 +465,7 @@ const NEWS=[
 ['2026-08-04','newai',{ja:['Grok 5は「年内」が目標','マスク氏が年内投入を表明。11月中旬時点では未公開。'],en:['Grok 5 targeted for this year','Musk said it would ship by year-end; not out as of mid-November.'],zh:['Grok 5目标年内推出','马斯克表示年内推出，截至11月中旬尚未发布。'],ko:['Grok 5는 연내 목표','머스크가 연내 출시 언급, 11월 중순 기준 미공개.']},'https://www.cometapi.com/ja/what-is-grok-5-expected-specs-features-performance/']
 ];
 
-const API=[['GPT-6.2 Astra','chatgpt',8,40],['Claude Fable 5.2','claude',8,40],['Claude Opus 5.5','claude',4,20],['Gemini 4 Carbon','gemini',4,20],['Gemini 4 Neon','gemini',3,15],['GPT-6.2 Sol','chatgpt',2,10],['Gemini 4 Hydrogen','gemini',1.5,7.5],['Grok 4.6 (<200K)','grok',2,6],['DeepSeek V4 Pro','deepseek',1.32,3.96],['DeepSeek V4.1 Flash','deepseek',0.30,1.20],['GPT-6 Luna','chatgpt',0.10,0.50]];
+const API=[['GPT-6.2 Astra','chatgpt',8,40],['Claude Fable 5.2','claude',8,40],['Claude Opus 5.5','claude',4,20],['Gemini 4 Carbon','gemini',4,20],['Gemini 4 Neon','gemini',3,15],['GPT-6.2 Sol','chatgpt',2,10],['Gemini 4 Hydrogen','gemini',1.5,7.5],['Grok 4.6 (<200K)','grok',2,6],['DeepSeek V4 Pro','deepseek',1.32,3.96],['DeepSeek V4.1 Flash','deepseek',0.30,1.20],['GPT-6 Luna','chatgpt',0.10,0.50],['Muse Wonder 1.0','muse',4,20],['Muse Spark 1.3','muse',1.25,4.25],['Muse Ember 1.0 (<200K)','muse',0.10,0.50]];
 const NA=L('—','—','—','—');
 const PTABLE=[
  ['chatgpt',['$0'],['Go','$8','1,400円'],['Plus','$20','3,000円'],['Pro 100','$100','16,800円'],['Pro 500','$500']],
@@ -465,7 +474,8 @@ const PTABLE=[
  ['grok',['$0'],['Plus','$8'],['Premium','$30'],['Super','$100'],['Ultra','$200']],
  ['grokbot',null,['Plus',L('含まれない','Not included','不含','미포함')],['Premium','$30'],['Super','$100'],['Ultra','$200']],
  ['deepseek',[L('チャット','Chat','聊天','채팅'),L('無料','Free','免费','무료')],null,null,null,['API',L('従量課金','Pay as you go','按量付费','종량제')]],
- ['gemini',['$0'],['AI Plus','$7.99'],['AI Pro','$19.99'],['AI Ultra','$99.99'],['AI Ultra (20x)','$200']]
+ ['gemini',['$0'],['AI Plus','$7.99'],['AI Pro','$19.99'],['AI Ultra','$99.99'],['AI Ultra (20x)','$200']],
+ ['muse',['$0'],null,['Power','$20'],['Maximum','$100'],null]
 ];
 const GUIDE=[
  [L('とにかく安く始めたい','Start cheap','低价入门','저렴하게 시작'),L('無料版の次の一歩。月10ドル以下のプラン。','Plans under $10 a month.','每月10美元以下的方案。','월 10달러 이하 요금제.'),[['gemini','Google AI Plus','$7.99'],['chatgpt','ChatGPT Go','$8','1,400円'],['grok','X Subscription Plus','$8']]],
