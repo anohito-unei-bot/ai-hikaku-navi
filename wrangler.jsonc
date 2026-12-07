@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers（静的サイト）設定：public/ フォルダをそのまま公開する
+  "name": "ai-hikaku-navi",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

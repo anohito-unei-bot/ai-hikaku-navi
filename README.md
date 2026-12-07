@@ -1,0 +1,16 @@
+# AI比較ナビ
+
+ChatGPT・Claude・Claude Duet・Grok・Grok Bot・DeepSeek・Gemini のアップデート履歴、料金比較、AIニュースをまとめたサイト（日本語・English・中文・한국어）。
+
+## 公開のしくみ
+GitHub に push すると Cloudflare Workers が自動で公開します（`wrangler.jsonc` で `public/` を配信）。
+
+## 更新のしかた
+`public/index.html` の `<script>` 内のデータを編集します。
+- `UPDATES`：AIごとのアップデート（日付を書けば自動で新しい順に並ぶ）
+- `NEWS`：ニュース
+- `AIS`：各AIの料金プラン
+- `RATE`：円換算レート（1ドル＝何円）
+
+## 公式アイコン
+`public/icons/` に `chatgpt.png` などを置くと、文字アイコンの代わりに表示されます。
