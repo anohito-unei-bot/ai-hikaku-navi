@@ -6,6 +6,7 @@ ChatGPT・Claude・Claude Duet・Grok・Grok Bot・DeepSeek・Gemini・Muse の�
 
 ## 公開のしくみ
 GitHub に push すると Cloudflare Workers が自動で公開します（`wrangler.jsonc` で `public/` を配信）。
+画面のURL（`/pricing`、`/ai/chatgpt` など）は、`public/` に `index.html` へのシンボリックリンク（例：`pricing.html`、`ai/chatgpt.html`）を置いて配信します。新しいAIを正式掲載するときは、`public/ai/（id）.html` → `../index.html` のリンクも追加してください。
 
 ## 更新のしかた
 `public/index.html` の `<script>` 内のデータを編集します。
