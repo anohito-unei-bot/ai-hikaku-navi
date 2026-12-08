@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>診断したら私に最適なAIはClaudeでした｜AI比較ナビ</title>
+<meta name="description" content="AI診断の結果、私に最適なAIはClaudeでした。6つの質問に答えるだけで、あなたに合うAIとプランが分かります。無料・ブラウザ内で完結。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://aicomparenavi.com/diagnose">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI比較ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="診断したら、私に最適なAIはClaudeでした！">
+<meta property="og:description" content="AI比較ナビの無料AI診断。6つの質問に答えるだけで、あなたに最適なAIとプランが分かります。">
+<meta property="og:url" content="https://aicomparenavi.com/diagnose/r/claude">
+<meta property="og:image" content="https://aicomparenavi.com/og/claude.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="私に最適なAIはClaude（AI比較ナビのAI診断）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="診断したら、私に最適なAIはClaudeでした！">
+<meta name="twitter:description" content="AI比較ナビの無料AI診断。6つの質問に答えるだけで、あなたに最適なAIとプランが分かります。">
+<meta name="twitter:image" content="https://aicomparenavi.com/og/claude.png">
+<style>
+:root{--ink:#16132b;--mute:#5d5878;--line:#e7e2f7;--pu:#6a40e8;--grad2:linear-gradient(90deg,#8438e0,#5a48f0 50%,#3b5bfd)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f7f5ff;color:var(--ink);font:16px/1.7 "Noto Sans JP","Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
+main{width:min(640px,100%);text-align:center}
+img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(90,60,255,.6);background:#fff}
+h1{font-size:clamp(20px,5vw,26px);line-height:1.4;margin:18px 0 6px}
+p{margin:0 0 18px;color:var(--mute)}
+.go{display:block;min-height:64px;line-height:64px;border-radius:999px;background:var(--grad2);color:#fff;font-weight:800;font-size:clamp(20px,5vw,24px);text-decoration:none;box-shadow:0 14px 28px -14px rgba(90,60,255,.8)}
+.go:focus-visible{outline:3px solid #b9a4ff;outline-offset:3px}
+small{display:block;margin-top:14px}small a{color:var(--pu)}
+</style>
+</head>
+<body>
+<main>
+<img src="/og/claude.png" width="1200" height="630" alt="私に最適なAIはClaude（AI比較ナビのAI診断）">
+<h1 id="t">診断したら、私に最適なAIはClaudeでした！</h1>
+<p id="d">6つの質問に答えるだけで、あなたに最適なAIとプランが分かります。無料・ブラウザ内で完結します。</p>
+<a class="go" id="b" href="/diagnose">あなたも診断する</a>
+<small><a href="/" id="h">AI比較ナビ（トップへ）</a></small>
+</main>
+<script>
+(function(){
+var N="Claude";
+var T={
+ ja:['診断したら、私に最適なAIは'+N+'でした！','6つの質問に答えるだけで、あなたに最適なAIとプランが分かります。無料・ブラウザ内で完結します。','あなたも診断する','AI比較ナビ（トップへ）'],
+ en:['I took the quiz and my best-fit AI is '+N+'!','Answer six questions to find the AI and plan that fit you. Free, and it runs in your browser.','Take the quiz too','AI Compare Navi (home)'],
+ zh:['诊断结果：最适合我的AI是'+N+'！','回答6个问题，就能知道最适合你的AI和方案。免费，在浏览器内完成。','你也来诊断','AI比较导航（首页）'],
+ ko:['진단 결과, 나에게 맞는 AI는 '+N+'였어요!','6가지 질문에 답하면 나에게 맞는 AI와 요금제를 알 수 있어요. 무료이며 브라우저에서 이루어집니다.','나도 진단하기','AI 비교 내비(홈)']
+};
+var l='ja';
+try{l=JSON.parse(localStorage.getItem('ai-lang'))||''}catch(e){l=''}
+if(!T[l]){var n=(navigator.language||'ja').slice(0,2);l=T[n]?n:'ja'}
+document.documentElement.lang=l;
+var a=T[l];['t','d','b','h'].forEach(function(id,i){document.getElementById(id).textContent=a[i]});
+document.title=a[0]+' | AI比較ナビ';
+})();
+</script>
+</body>
+</html>
