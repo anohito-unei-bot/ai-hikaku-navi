@@ -79,6 +79,7 @@ header nav a[aria-current=page]{color:var(--pu);border-color:var(--pu);font-weig
    <a href="/" data-v="home" data-t="nHome">ホーム</a>
    <a href="/compare" data-v="compare" data-t="nCompare">AI比較</a>
    <a href="/pricing" data-v="pricing" data-t="nPricing">料金比較</a>
+   <a href="/features" data-v="features" data-t="nFeatures">機能比較</a>
    <a href="/news" data-v="news" data-t="nNews">AIニュース</a>
    <a href="/guide" data-v="guide" data-t="nGuide">特集・解説</a>
   </nav>
@@ -280,6 +281,17 @@ td.ai a{color:inherit;text-decoration:none}td.ai a:hover{text-decoration:underli
 </div>
 </section>
 
+<section class="view" id="v-features">
+<div class="wrap page">
+ <div class="ph"><h1 class="h" data-t="ftTitle"></h1><p data-t="ftLead"></p><span class="stamp" id="ftstamp"></span></div>
+ <div class="box"><h2 class="h" data-t="ftPick" style="font-size:18px"></h2><div class="ftchips" id="ftpick" role="group"></div><p class="ftmsg" id="ftmsg" role="status"></p></div>
+ <div class="ptabs" id="ftmode" role="tablist" style="margin-top:0"></div>
+ <div class="box"><ul class="ftleg" id="ftleg"></ul><div class="ftwrap"><table class="ft" id="fttable"></table></div><p class="note" id="ftsum"></p></div>
+ <div class="box"><h2 class="h" data-t="ftSrcT" style="font-size:18px"></h2><ul class="ftsrc" id="ftsrc"></ul></div>
+ <nav class="rel" data-rel="features"></nav>
+</div>
+</section>
+
 <section class="view" id="v-news">
 <style>
 .nf{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
@@ -314,12 +326,38 @@ td.ai a{color:inherit;text-decoration:none}td.ai a:hover{text-decoration:underli
 footer{background:#16132b;color:#cfc9e8;padding:30px 0 40px;font-size:14px}
 footer .h{color:#fff;font-size:20px;margin-bottom:8px}
 footer p{margin:0 0 6px;max-width:70em}
+.ftchips{display:flex;flex-wrap:wrap;gap:8px}
+.ftchip{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;cursor:pointer}
+.ftchip:has(input:checked){border-color:var(--pu);background:#f1ecff;box-shadow:inset 0 0 0 1px var(--pu)}
+.ftchip input{width:22px;height:22px;accent-color:#5b34d6;flex:none}
+.ftchip .gl{width:28px;border-radius:8px;font-size:12px;box-shadow:none}
+.ftwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table.ft{min-width:0;width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.ft th,.ft td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal;text-align:left;background:#fff}
+.ft thead th{background:#f5f2ff;font-size:14px;min-width:150px}
+.ft thead th small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.ft thead th a{color:#3d2a8a}
+.ft th.rh{position:sticky;left:0;z-index:2;min-width:96px;max-width:120px;border-right:1px solid var(--line);font-size:14px;color:var(--ink);background:#fff}
+.ft thead th.rh{background:#f5f2ff;z-index:3}
+.ft td{min-width:150px}.ft tr:last-child th,.ft tr:last-child td{border-bottom:0}
+.ft td.df{background:#fffaf0}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font:800 17px/1 "M PLUS 1p",sans-serif;vertical-align:middle;flex:none}
+.mo{background:#dff5e8;color:#0b6b3a}.mp{background:#fff0d1;color:#7a4300}.mx{background:#fde7ec;color:#a3112f}.mu{background:#ebedf5;color:#474c63}.mn{background:#f4f4f8;color:#474c63}
+.ft .nt{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.45}
+.ft .dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:start;padding:4px 0}.ft .dl+.dl{border-top:1px dashed var(--line)}
+.ft .dl b{font-size:12px;color:#3d2a8a;grid-column:1/-1}
+.sref{display:inline-block;font-size:13px;margin-top:2px}
+.ftleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:14px}.ftleg li{display:flex;align-items:center;gap:6px}
+.ftsrc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ftsrc li{background:#f7f5ff;border-radius:12px;padding:10px 14px;font-size:14px}.ftsrc b{display:block;margin-bottom:2px}.ftsrc a{display:block;min-height:32px}
+.ftmsg{color:#a3112f;font-weight:700;margin:8px 0 0;font-size:14px}
+.ft-in{display:block}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}footer nav a{color:#e3d9ff;font-weight:700;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}footer nav a:hover{text-decoration:underline}
 .rel{margin:26px 0 0}.rel h2{font-size:20px;margin:0 0 10px}.rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .rel a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:64px}.rel a:hover{border-color:var(--pu)}.rel a b{display:block;color:#5b34d6;font-size:16px}.rel a span{display:block;font-size:14px;color:var(--mute)}
 .seo{background:#fff;padding:8px 0 44px}.seo .wrap>div{background:#f7f5ff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,28px)}.seo h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}.seo p{margin:0 0 10px;max-width:60em;font-size:16px}
 </style>
-<footer><div class="wrap"><div class="h" data-t="site">AI比較ナビ</div><nav aria-label="footer"><a href="/" data-t="nHome">ホーム</a><a href="/compare" data-t="nCompare">AI比較</a><a href="/pricing" data-t="nPricing">料金比較</a><a href="/news" data-t="nNews">AIニュース</a><a href="/guide" data-t="nGuide">特集・解説</a></nav><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="/privacy.html" style="color:#cbb8ff">プライバシーポリシー</a>　<a href="/contact.html" style="color:#cbb8ff">お問い合わせ・運営者情報</a></p><p>© AI比較ナビ</p></div></footer>
+<footer><div class="wrap"><div class="h" data-t="site">AI比較ナビ</div><nav aria-label="footer"><a href="/" data-t="nHome">ホーム</a><a href="/compare" data-t="nCompare">AI比較</a><a href="/pricing" data-t="nPricing">料金比較</a><a href="/features" data-t="nFeatures">機能比較</a><a href="/news" data-t="nNews">AIニュース</a><a href="/guide" data-t="nGuide">特集・解説</a></nav><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="/privacy.html" style="color:#cbb8ff">プライバシーポリシー</a>　<a href="/contact.html" style="color:#cbb8ff">お問い合わせ・運営者情報</a></p><p>© AI比較ナビ</p></div></footer>
 
 <script>
 {
@@ -344,7 +382,8 @@ ja:{site:'AI比較ナビ',tagline:'主要AIサービスの料金・機能・特�
  gTitle:'特集：目的別、どのAIを選ぶ？',gLead:'掲載している料金とアップデートをもとに、目的ごとに候補を並べました。まずは無料版で試してから選ぶのがおすすめです。',
  foot1:'掲載内容は各社の公式発表と報道をもとに、2026年12月8日時点でまとめたものです。料金や提供範囲は変わることがあるため、契約前に各社の公式ページで確認してください。',foot2:'各サービス名・ロゴは各社の商標です。',
  notFound:'見つかりませんでした。',newsWord:'ニュース',NEW:'NEW',plan:'予定',approx:'約{y}円',offi:'公式 {y}',
-  legT:'重要度の見方',imp3:'重要',imp2:'注目',imp1:'通常',leg3:'新しい主力モデルや新サービスの登場、大きな料金・プラン改定',leg2:'注目の機能追加、モデル更新、提供地域の拡大、終了の予告',leg1:'小さな改善、ベータや地域限定の機能、見た目の変更',legN:'重要度は当サイトの編集上の目安です。',impA:'重要度 {n}/3',fShow:'表示する重要度',f2:'★★以上',f3:'★★★のみ',yr:'年額（月×12）',yb:'年払い時',yrN:'年額は月額×12の単純計算です（無料は$0）。年払いのあるプランは実際の年額が変わります。例：Claude Proは年払いで月あたり約$17、年額は約$204。円は目安の換算額で、「公式」と付いた円は日本向け公式価格の月額×12です。',yrS:'年額は月額×12の単純計算（無料は$0）。年払いは金額が変わることがあります。',tPlan:'通常プラン',tApi:'API料金',tBoth:'並べて比較',tabsA:'料金の表示切り替え',bothT:'通常プランとAPI料金を並べて比較',bothL:'AIごとに、標準プラン（月額・年額換算）とAPIの単価を同じ行で見比べられます。',colStd:'標準プラン（月額）',colApi:'API（100万トークンあたり・入力 / 出力）',relT:'あわせて読みたい',rPricing:'各AIの料金比較表',rPricingD:'月額・年額換算・APIの単価を一覧で',rCompare:'AIごとの最新アップデート',rCompareD:'重要度つきで新しい順に',rNews:'AIニュース',rNewsD:'新モデル・デバイス・料金改定',rGuide:'目的別ガイド',rGuideD:'どのAIを選ぶか迷ったら',seoH:'AI比較ナビとは',seoP1:'AI比較ナビは、ChatGPT・Claude・Gemini・Grok・DeepSeek・Metaのアプリ「Muse」など、話題のAIサービスの料金プラン、アップデート、ニュースをまとめて比較できる日本語のサイトです。公式発表をもとに、毎日情報を更新しています。',seoP2:'「ChatGPTの料金はいくら？」「ClaudeやGeminiの最新アップデートは？」といった疑問に、月額・年額換算・APIの単価、重要度つきのアップデート履歴で答えます。英語・中国語・韓国語にも切り替えられます。',footN:'サイト内メニュー',hPricing:'ChatGPT・Claude・Geminiの料金プランを比較',hNews:'AIの最新ニュース',hAi:'AIごとの最新アップデート'},
+  legT:'重要度の見方',imp3:'重要',imp2:'注目',imp1:'通常',leg3:'新しい主力モデルや新サービスの登場、大きな料金・プラン改定',leg2:'注目の機能追加、モデル更新、提供地域の拡大、終了の予告',leg1:'小さな改善、ベータや地域限定の機能、見た目の変更',legN:'重要度は当サイトの編集上の目安です。',impA:'重要度 {n}/3',fShow:'表示する重要度',f2:'★★以上',f3:'★★★のみ',yr:'年額（月×12）',yb:'年払い時',yrN:'年額は月額×12の単純計算です（無料は$0）。年払いのあるプランは実際の年額が変わります。例：Claude Proは年払いで月あたり約$17、年額は約$204。円は目安の換算額で、「公式」と付いた円は日本向け公式価格の月額×12です。',yrS:'年額は月額×12の単純計算（無料は$0）。年払いは金額が変わることがあります。',tPlan:'通常プラン',tApi:'API料金',tBoth:'並べて比較',tabsA:'料金の表示切り替え',bothT:'通常プランとAPI料金を並べて比較',bothL:'AIごとに、標準プラン（月額・年額換算）とAPIの単価を同じ行で見比べられます。',colStd:'標準プラン（月額）',colApi:'API（100万トークンあたり・入力 / 出力）',relT:'あわせて読みたい',rPricing:'各AIの料金比較表',rPricingD:'月額・年額換算・APIの単価を一覧で',rCompare:'AIごとの最新アップデート',rCompareD:'重要度つきで新しい順に',rNews:'AIニュース',rNewsD:'新モデル・デバイス・料金改定',rGuide:'目的別ガイド',rGuideD:'どのAIを選ぶか迷ったら',seoH:'AI比較ナビとは',seoP1:'AI比較ナビは、ChatGPT・Claude・Gemini・Grok・DeepSeek・Metaのアプリ「Muse」など、話題のAIサービスの料金プラン、アップデート、ニュースをまとめて比較できる日本語のサイトです。公式発表をもとに、毎日情報を更新しています。',seoP2:'「ChatGPTの料金はいくら？」「ClaudeやGeminiの最新アップデートは？」といった疑問に、月額・年額換算・APIの単価、重要度つきのアップデート履歴で答えます。英語・中国語・韓国語にも切り替えられます。',footN:'サイト内メニュー',hPricing:'ChatGPT・Claude・Geminiの料金プランを比較',hNews:'AIの最新ニュース',hAi:'AIごとの最新アップデート',
+  nFeatures:'機能比較',ftTitle:'AI機能比較表｜17項目を無料・有料で見比べる',ftLead:'比較したいAIを選ぶと、料金・文章生成・画像生成・音声会話・プログラミングなど17項目を横並びで確認できます。内容は各社の公式ページにもとづき、公式で確認できなかった項目は推測せず「未確認」と表示しています。',ftPick:'比較するAI（2つ以上選んでください）',ftModeA:'表示するプラン',ftMp:'有料プラン',ftMf:'無料プラン',ftMd:'無料と有料の違い',ftLegT:'記号の見方',mko:'対応',mkp:'一部・制限あり',mkx:'非対応',mku:'未確認',mkn:'対象外',ftLegN:'「未確認」は、公式の情報で確認できなかった項目です。推測では埋めていません。有料列は各AIの標準プラン（料金表の「標準」列）です。',ftFree:'無料',ftPaid:'有料',ftItem:'項目',ftChk:'最終確認：{d}',ftSrc:'出典',ftSrcT:'出典（各社の公式ページ）',ftSum:'未確認は{u}件（表示中の{t}件のうち）。公式で確認できた情報だけを載せています。',ftNoFree:'無料プランなし',ftMin:'比較するAIは2つ以上選んでください。',rFeatures:'AI機能比較表',rFeaturesD:'17項目を無料・有料で見比べる'},
 en:{site:'AI Compare Navi',tagline:'Prices, features and updates of major AI services in one place',nHome:'Home',nCompare:'Compare',nPricing:'Pricing',nNews:'AI News',nGuide:'Guides',fav:'Favorites',search:'e.g. price, Grok Bot, glasses',
  badge:'The go-to AI comparison',heroTitle:'Compare today’s top AI in one place',heroLead:'See prices, features and the latest updates for ChatGPT, Grok, Claude, DeepSeek and more, side by side.',cta:'AI pricing comparison',
  cmpTitle:'Compare: the latest updates for each AI',cmpLead:'Pick an AI to see its updates, newest first. Its plans appear on the right (below on phones).',
@@ -358,7 +397,8 @@ en:{site:'AI Compare Navi',tagline:'Prices, features and updates of major AI ser
  gTitle:'Guide: which AI fits your goal?',gLead:'Picks based on the prices and updates on this site. Try the free tier first.',
  foot1:'Compiled from official announcements and news reports as of December 8, 2026. Prices and availability change, so check each official page before subscribing.',foot2:'Service names and logos are trademarks of their owners.',
  notFound:'No results.',newsWord:'News',NEW:'NEW',plan:'Upcoming',
-  legT:'How to read importance',imp3:'Major',imp2:'Notable',imp1:'Minor',leg3:'New flagship models or services, and major price or plan changes',leg2:'Notable features, model updates, wider availability, and shutdown notices',leg1:'Small improvements, beta or region-limited features, visual changes',legN:'Importance is this site’s editorial guideline.',impA:'Importance {n} of 3',fShow:'Importance to show',f2:'★★ and up',f3:'★★★ only',yr:'Year (mo×12)',yb:'Billed yearly',yrN:'Yearly = monthly × 12 (Free is $0). Plans with yearly billing can cost differently in practice, e.g. Claude Pro is about $17/mo billed yearly, about $204 a year.',yrS:'Yearly = monthly × 12 (Free is $0). Yearly billing can differ.',tPlan:'Plans',tApi:'API prices',tBoth:'Side by side',tabsA:'Switch pricing view',bothT:'Plans and API prices side by side',bothL:'For each AI, compare the standard plan (monthly and yearly) and API prices in one row.',colStd:'Standard plan (monthly)',colApi:'API (per 1M tokens, input / output)',relT:'Keep reading',rPricing:'AI pricing comparison',rPricingD:'Monthly, yearly and API prices',rCompare:'Latest updates by AI',rCompareD:'Newest first, with importance',rNews:'AI News',rNewsD:'New models, devices, price changes',rGuide:'Guide by goal',rGuideD:'Not sure which AI to pick?',seoH:'About AI Compare Navi',seoP1:'AI Compare Navi puts the prices, updates and news of popular AI services side by side: ChatGPT, Claude, Gemini, Grok, DeepSeek and Meta’s Muse. It is based on official announcements and updated every day.',seoP2:'Find out how much ChatGPT costs, or what is new in Claude and Gemini, with monthly and yearly prices, API rates and an update history rated by importance. Switch the language to Japanese, English, Chinese or Korean.',footN:'Site menu',hPricing:'Compare ChatGPT, Claude and Gemini pricing',hNews:'Latest AI news',hAi:'Latest updates by AI'},
+  legT:'How to read importance',imp3:'Major',imp2:'Notable',imp1:'Minor',leg3:'New flagship models or services, and major price or plan changes',leg2:'Notable features, model updates, wider availability, and shutdown notices',leg1:'Small improvements, beta or region-limited features, visual changes',legN:'Importance is this site’s editorial guideline.',impA:'Importance {n} of 3',fShow:'Importance to show',f2:'★★ and up',f3:'★★★ only',yr:'Year (mo×12)',yb:'Billed yearly',yrN:'Yearly = monthly × 12 (Free is $0). Plans with yearly billing can cost differently in practice, e.g. Claude Pro is about $17/mo billed yearly, about $204 a year.',yrS:'Yearly = monthly × 12 (Free is $0). Yearly billing can differ.',tPlan:'Plans',tApi:'API prices',tBoth:'Side by side',tabsA:'Switch pricing view',bothT:'Plans and API prices side by side',bothL:'For each AI, compare the standard plan (monthly and yearly) and API prices in one row.',colStd:'Standard plan (monthly)',colApi:'API (per 1M tokens, input / output)',relT:'Keep reading',rPricing:'AI pricing comparison',rPricingD:'Monthly, yearly and API prices',rCompare:'Latest updates by AI',rCompareD:'Newest first, with importance',rNews:'AI News',rNewsD:'New models, devices, price changes',rGuide:'Guide by goal',rGuideD:'Not sure which AI to pick?',seoH:'About AI Compare Navi',seoP1:'AI Compare Navi puts the prices, updates and news of popular AI services side by side: ChatGPT, Claude, Gemini, Grok, DeepSeek and Meta’s Muse. It is based on official announcements and updated every day.',seoP2:'Find out how much ChatGPT costs, or what is new in Claude and Gemini, with monthly and yearly prices, API rates and an update history rated by importance. Switch the language to Japanese, English, Chinese or Korean.',footN:'Site menu',hPricing:'Compare ChatGPT, Claude and Gemini pricing',hNews:'Latest AI news',hAi:'Latest updates by AI',
+  nFeatures:'Features',ftTitle:'AI feature comparison: 17 items, free vs paid',ftLead:'Pick the AI services you want to compare and see 17 items side by side, including price, writing, images, voice and coding. Everything is based on each company’s official pages; items we could not confirm officially are shown as “Unconfirmed”, never guessed.',ftPick:'AI to compare (pick at least 2)',ftModeA:'Plan to show',ftMp:'Paid plan',ftMf:'Free plan',ftMd:'Free vs paid',ftLegT:'How to read the symbols',mko:'Supported',mkp:'Partly or limited',mkx:'Not supported',mku:'Unconfirmed',mkn:'Not applicable',ftLegN:'“Unconfirmed” means we could not confirm it from official information; we do not guess. The paid column is each AI’s standard plan (the “Standard” column of the pricing table).',ftFree:'Free',ftPaid:'Paid',ftItem:'Item',ftChk:'Last checked: {d}',ftSrc:'Source',ftSrcT:'Sources (official pages)',ftSum:'{u} unconfirmed among the {t} cells shown. Only officially confirmed information is listed.',ftNoFree:'No free plan',ftMin:'Please pick at least 2 AI services.',rFeatures:'AI feature comparison',rFeaturesD:'17 items, free vs paid'},
 zh:{site:'AI比较导航',tagline:'一站比较主流AI服务的价格、功能与特点',nHome:'首页',nCompare:'AI比较',nPricing:'价格比较',nNews:'AI新闻',nGuide:'专题',fav:'收藏',search:'例：价格、Grok Bot、眼镜',
  badge:'AI服务比较首选',heroTitle:'热门AI一站比较',heroLead:'ChatGPT、Grok、Claude、DeepSeek等主流AI服务的价格、功能和最新更新，一目了然。',cta:'各AI价格比较表',
  cmpTitle:'AI比较：所选AI的最新更新',cmpLead:'选择AI后，其更新会按时间由新到旧排列。右侧（手机在下方）显示该AI的价格方案。',
@@ -372,7 +412,8 @@ zh:{site:'AI比较导航',tagline:'一站比较主流AI服务的价格、功能�
  gTitle:'专题：按用途选择AI',gLead:'根据本站的价格和更新信息，按用途列出候选。建议先试用免费版。',
  foot1:'内容根据各公司官方公告及报道整理，截至2026年12月8日。价格和提供范围可能变动，订阅前请确认官方页面。',foot2:'各服务名称及标志为其所有者的商标。',
  notFound:'没有找到结果。',newsWord:'新闻',NEW:'新',plan:'预定',
-  legT:'重要度说明',imp3:'重要',imp2:'关注',imp1:'一般',leg3:'新旗舰模型或新服务发布，以及重大价格或方案调整',leg2:'值得关注的新功能、模型更新、提供地区扩大、终止预告',leg1:'小幅改进、测试版或限地区功能、外观调整',legN:'重要度为本站的编辑判断，仅供参考。',impA:'重要度 {n}/3',fShow:'显示的重要度',f2:'★★及以上',f3:'仅★★★',yr:'年费（月×12）',yb:'按年付',yrN:'年费为月费×12的简单折算（免费为$0）。按年付费的方案实际年费会不同，例如Claude Pro按年付约每月$17，全年约$204。',yrS:'年费为月费×12的简单折算（免费为$0），按年付费可能不同。',tPlan:'普通方案',tApi:'API价格',tBoth:'并排对比',tabsA:'切换价格视图',bothT:'普通方案与API价格并排对比',bothL:'每个AI在同一行对比标准方案（月费、年费折算）与API单价。',colStd:'标准方案（月费）',colApi:'API（每100万token，输入 / 输出）',relT:'延伸阅读',rPricing:'各AI价格比较表',rPricingD:'月费、年费折算与API单价',rCompare:'各AI最新更新',rCompareD:'按时间排序，附重要度',rNews:'AI新闻',rNewsD:'新模型、设备、价格调整',rGuide:'按用途选择',rGuideD:'不知道选哪个AI？',seoH:'关于AI比较导航',seoP1:'AI比较导航汇总ChatGPT、Claude、Gemini、Grok、DeepSeek以及Meta的Muse等热门AI服务的价格方案、更新和新闻，依据官方公告，每天更新。',seoP2:'ChatGPT多少钱？Claude、Gemini有什么新更新？本站用月费、年费折算、API单价和带重要度的更新记录来回答。可切换日语、英语、中文、韩语。',footN:'站内菜单',hPricing:'比较ChatGPT、Claude、Gemini的价格',hNews:'AI最新新闻',hAi:'各AI最新更新'},
+  legT:'重要度说明',imp3:'重要',imp2:'关注',imp1:'一般',leg3:'新旗舰模型或新服务发布，以及重大价格或方案调整',leg2:'值得关注的新功能、模型更新、提供地区扩大、终止预告',leg1:'小幅改进、测试版或限地区功能、外观调整',legN:'重要度为本站的编辑判断，仅供参考。',impA:'重要度 {n}/3',fShow:'显示的重要度',f2:'★★及以上',f3:'仅★★★',yr:'年费（月×12）',yb:'按年付',yrN:'年费为月费×12的简单折算（免费为$0）。按年付费的方案实际年费会不同，例如Claude Pro按年付约每月$17，全年约$204。',yrS:'年费为月费×12的简单折算（免费为$0），按年付费可能不同。',tPlan:'普通方案',tApi:'API价格',tBoth:'并排对比',tabsA:'切换价格视图',bothT:'普通方案与API价格并排对比',bothL:'每个AI在同一行对比标准方案（月费、年费折算）与API单价。',colStd:'标准方案（月费）',colApi:'API（每100万token，输入 / 输出）',relT:'延伸阅读',rPricing:'各AI价格比较表',rPricingD:'月费、年费折算与API单价',rCompare:'各AI最新更新',rCompareD:'按时间排序，附重要度',rNews:'AI新闻',rNewsD:'新模型、设备、价格调整',rGuide:'按用途选择',rGuideD:'不知道选哪个AI？',seoH:'关于AI比较导航',seoP1:'AI比较导航汇总ChatGPT、Claude、Gemini、Grok、DeepSeek以及Meta的Muse等热门AI服务的价格方案、更新和新闻，依据官方公告，每天更新。',seoP2:'ChatGPT多少钱？Claude、Gemini有什么新更新？本站用月费、年费折算、API单价和带重要度的更新记录来回答。可切换日语、英语、中文、韩语。',footN:'站内菜单',hPricing:'比较ChatGPT、Claude、Gemini的价格',hNews:'AI最新新闻',hAi:'各AI最新更新',
+  nFeatures:'功能比较',ftTitle:'AI功能比较表｜免费与付费17项对比',ftLead:'选择想比较的AI，即可并排查看价格、文本生成、图像生成、语音对话、编程等17项。内容依据各公司官方页面，官方无法确认的项目不做推测，标为“未确认”。',ftPick:'要比较的AI（请至少选2个）',ftModeA:'显示的方案',ftMp:'付费方案',ftMf:'免费方案',ftMd:'免费与付费的差异',ftLegT:'符号说明',mko:'支持',mkp:'部分/有限制',mkx:'不支持',mku:'未确认',mkn:'不适用',ftLegN:'“未确认”表示官方信息中无法确认，我们不做推测。付费列为各AI的标准方案（价格表“标准”列）。',ftFree:'免费',ftPaid:'付费',ftItem:'项目',ftChk:'最后确认：{d}',ftSrc:'来源',ftSrcT:'来源（各公司官方页面）',ftSum:'显示的{t}项中有{u}项未确认。仅列出官方确认的信息。',ftNoFree:'无免费方案',ftMin:'请至少选择2个AI。',rFeatures:'AI功能比较表',rFeaturesD:'免费与付费17项对比'},
 ko:{site:'AI 비교 내비',tagline:'주요 AI 서비스의 요금·기능·특징을 한눈에 비교',nHome:'홈',nCompare:'AI 비교',nPricing:'요금 비교',nNews:'AI 뉴스',nGuide:'특집·해설',fav:'즐겨찾기',search:'예: 요금, Grok Bot, 글래스',
  badge:'AI 서비스 비교의 결정판',heroTitle:'화제의 AI를 한번에 비교',heroLead:'ChatGPT·Grok·Claude·DeepSeek 등 주요 AI 서비스의 요금·기능·최신 업데이트를 알기 쉽게 비교합니다.',cta:'AI 요금 비교표',
  cmpTitle:'AI 비교: 선택한 AI의 최신 업데이트',cmpLead:'AI를 선택하면 업데이트가 최신순으로 표시됩니다. 오른쪽(모바일은 아래)에는 요금제가 나옵니다.',
@@ -386,7 +427,8 @@ ko:{site:'AI 비교 내비',tagline:'주요 AI 서비스의 요금·기능·특�
  gTitle:'특집: 목적별로 어떤 AI를 고를까?',gLead:'이 사이트의 요금과 업데이트를 바탕으로 목적별 후보를 정리했습니다. 먼저 무료 버전으로 써 보세요.',
  foot1:'2026년 12월 8일 기준 각 사 공식 발표와 보도를 바탕으로 정리했습니다. 요금과 제공 범위는 바뀔 수 있으니 가입 전 공식 페이지를 확인하세요.',foot2:'각 서비스명과 로고는 해당 회사의 상표입니다.',
  notFound:'결과가 없습니다.',newsWord:'뉴스',NEW:'NEW',plan:'예정',
-  legT:'중요도 보는 법',imp3:'중요',imp2:'주목',imp1:'일반',leg3:'새 주력 모델·서비스 출시, 큰 요금·요금제 개편',leg2:'주목할 기능 추가, 모델 업데이트, 제공 지역 확대, 종료 예고',leg1:'작은 개선, 베타·일부 지역 한정 기능, 디자인 변경',legN:'중요도는 이 사이트의 편집 기준에 따른 참고 지표입니다.',impA:'중요도 {n}/3',fShow:'표시할 중요도',f2:'★★ 이상',f3:'★★★만',yr:'연(월×12)',yb:'연간 결제 시',yrN:'연 환산은 월 요금×12의 단순 계산입니다(무료는 $0). 연간 결제 요금제는 실제 금액이 다를 수 있습니다. 예: Claude Pro는 연간 결제 시 월 약 $17, 연 약 $204.',yrS:'연 환산은 월 요금×12의 단순 계산(무료는 $0). 연간 결제는 다를 수 있습니다.',tPlan:'일반 요금제',tApi:'API 요금',tBoth:'나란히 비교',tabsA:'요금 보기 전환',bothT:'일반 요금제와 API 요금 나란히 비교',bothL:'AI별로 표준 요금제(월·연 환산)와 API 단가를 한 줄에서 비교합니다.',colStd:'표준 요금제(월)',colApi:'API(100만 토큰당, 입력 / 출력)',relT:'함께 보기',rPricing:'AI 요금 비교표',rPricingD:'월·연 환산·API 단가',rCompare:'AI별 최신 업데이트',rCompareD:'최신순, 중요도 표시',rNews:'AI 뉴스',rNewsD:'새 모델·기기·요금 변경',rGuide:'목적별 가이드',rGuideD:'어떤 AI를 고를지 고민된다면',seoH:'AI 비교 내비 소개',seoP1:'AI 비교 내비는 ChatGPT·Claude·Gemini·Grok·DeepSeek, Meta의 Muse 등 화제의 AI 서비스의 요금제·업데이트·뉴스를 한곳에서 비교합니다. 공식 발표를 바탕으로 매일 갱신합니다.',seoP2:'ChatGPT 요금은 얼마인지, Claude와 Gemini의 최신 업데이트는 무엇인지 월·연 환산, API 단가, 중요도가 표시된 업데이트 이력으로 알려 드립니다. 일본어·영어·중국어·한국어로 전환할 수 있습니다.',footN:'사이트 메뉴',hPricing:'ChatGPT·Claude·Gemini 요금 비교',hNews:'AI 최신 뉴스',hAi:'AI별 최신 업데이트'}
+  legT:'중요도 보는 법',imp3:'중요',imp2:'주목',imp1:'일반',leg3:'새 주력 모델·서비스 출시, 큰 요금·요금제 개편',leg2:'주목할 기능 추가, 모델 업데이트, 제공 지역 확대, 종료 예고',leg1:'작은 개선, 베타·일부 지역 한정 기능, 디자인 변경',legN:'중요도는 이 사이트의 편집 기준에 따른 참고 지표입니다.',impA:'중요도 {n}/3',fShow:'표시할 중요도',f2:'★★ 이상',f3:'★★★만',yr:'연(월×12)',yb:'연간 결제 시',yrN:'연 환산은 월 요금×12의 단순 계산입니다(무료는 $0). 연간 결제 요금제는 실제 금액이 다를 수 있습니다. 예: Claude Pro는 연간 결제 시 월 약 $17, 연 약 $204.',yrS:'연 환산은 월 요금×12의 단순 계산(무료는 $0). 연간 결제는 다를 수 있습니다.',tPlan:'일반 요금제',tApi:'API 요금',tBoth:'나란히 비교',tabsA:'요금 보기 전환',bothT:'일반 요금제와 API 요금 나란히 비교',bothL:'AI별로 표준 요금제(월·연 환산)와 API 단가를 한 줄에서 비교합니다.',colStd:'표준 요금제(월)',colApi:'API(100만 토큰당, 입력 / 출력)',relT:'함께 보기',rPricing:'AI 요금 비교표',rPricingD:'월·연 환산·API 단가',rCompare:'AI별 최신 업데이트',rCompareD:'최신순, 중요도 표시',rNews:'AI 뉴스',rNewsD:'새 모델·기기·요금 변경',rGuide:'목적별 가이드',rGuideD:'어떤 AI를 고를지 고민된다면',seoH:'AI 비교 내비 소개',seoP1:'AI 비교 내비는 ChatGPT·Claude·Gemini·Grok·DeepSeek, Meta의 Muse 등 화제의 AI 서비스의 요금제·업데이트·뉴스를 한곳에서 비교합니다. 공식 발표를 바탕으로 매일 갱신합니다.',seoP2:'ChatGPT 요금은 얼마인지, Claude와 Gemini의 최신 업데이트는 무엇인지 월·연 환산, API 단가, 중요도가 표시된 업데이트 이력으로 알려 드립니다. 일본어·영어·중국어·한국어로 전환할 수 있습니다.',footN:'사이트 메뉴',hPricing:'ChatGPT·Claude·Gemini 요금 비교',hNews:'AI 최신 뉴스',hAi:'AI별 최신 업데이트',
+  nFeatures:'기능 비교',ftTitle:'AI 기능 비교표｜무료·유료 17개 항목 비교',ftLead:'비교할 AI를 고르면 요금, 글쓰기, 이미지 생성, 음성 대화, 프로그래밍 등 17개 항목을 나란히 볼 수 있습니다. 각 회사의 공식 페이지를 근거로 하며, 공식으로 확인하지 못한 항목은 추측하지 않고 “미확인”으로 표시합니다.',ftPick:'비교할 AI(2개 이상 선택)',ftModeA:'표시할 요금제',ftMp:'유료 요금제',ftMf:'무료 요금제',ftMd:'무료와 유료의 차이',ftLegT:'기호 보는 법',mko:'지원',mkp:'일부·제한 있음',mkx:'미지원',mku:'미확인',mkn:'해당 없음',ftLegN:'“미확인”은 공식 정보로 확인하지 못한 항목이며 추측으로 채우지 않았습니다. 유료 열은 각 AI의 표준 요금제(요금표의 “표준” 열)입니다.',ftFree:'무료',ftPaid:'유료',ftItem:'항목',ftChk:'최종 확인: {d}',ftSrc:'출처',ftSrcT:'출처(각 사 공식 페이지)',ftSum:'표시 중인 {t}칸 가운데 미확인은 {u}칸입니다. 공식으로 확인된 정보만 실었습니다.',ftNoFree:'무료 요금제 없음',ftMin:'AI를 2개 이상 선택해 주세요.',rFeatures:'AI 기능 비교표',rFeaturesD:'무료·유료 17개 항목 비교'}
 };
 
 /* ===================== AIとプラン ===================== */
@@ -447,6 +489,7 @@ const SOON=[['Copilot','Co','#2f8fe0','copilot'],['Llama','L','#0866ff','llama']
 //                          2＝注目の機能追加・モデル更新・提供地域の拡大・終了の予告
 //                          1＝小さな改善・ベータや地域限定の機能・見た目の変更
 const UPDATES=[
+['claude','2026-12-07',{ja:['Claude Tagで読み取り専用のGitHub利用が可能に','Team・Enterpriseの管理者が、Slack内でClaudeにGitHubリポジトリについて質問させつつ、Claudeが変更はできないように設定できます。'],en:['Claude Tag adds read-only GitHub access','Admins on Team and Enterprise plans can let people in Slack ask Claude about a GitHub repository without letting Claude change it.'],zh:['Claude Tag支持只读GitHub访问','Team和Enterprise方案的管理员可让成员在Slack中向Claude询问GitHub仓库，同时不允许Claude修改。'],ko:['Claude Tag, 읽기 전용 GitHub 접근 지원','Team·Enterprise 관리자는 Slack에서 Claude에게 GitHub 저장소를 묻되 수정은 못 하게 설정할 수 있습니다.']},'https://support.claude.com/en/articles/12138966-release-notes',0,1],
 ['chatgpt','2026-12-04',{ja:['Pro向け「次の一言」予測が正式版','返信のあとに次に送る文の候補を表示。Tabキーなどで入力欄に入れて編集できます。'],en:['Composer predictions out of beta on Pro','After a reply, ChatGPT suggests your next message; press Tab to insert and edit it.'],zh:['Pro版“下一句”预测正式推出','回复后会建议接下来要发送的消息，按Tab即可填入并编辑。'],ko:['Pro용 다음 메시지 예측 정식 출시','답변 후 다음에 보낼 메시지를 제안, Tab으로 입력창에 넣어 편집할 수 있습니다.']},'https://help.openai.com/en/articles/6825453-chatgpt-release-notes',0,1],
 ['chatgpt','2026-12-03',{ja:['税金チェック「Tax Checkup」（米国）','確定申告に向けて情報を整理し、納める額や戻る額を見積もります。米国で順次提供。'],en:['Tax Checkup (US)','Organizes your info for tax season and estimates what you owe or get back. Rolling out in the US.'],zh:['税务检查Tax Checkup（美国）','为报税季整理信息，估算应缴或可退税额，在美国逐步推出。'],ko:['세금 점검 Tax Checkup(미국)','세금 신고 시즌에 맞춰 정보를 정리하고 납부·환급액을 추정. 미국에서 순차 제공.']},'https://help.openai.com/en/articles/6825453-chatgpt-release-notes',0,1],
 ['chatgpt','2026-12-02',{ja:['「dot」がPlusでも使えるように','会話の合間も働き続ける先回り型アシスタント。対応地域の18歳以上のPlusユーザーが対象。'],en:['Dots come to Plus','The proactive assistant that keeps working between chats is now on Plus for adults in supported regions.'],zh:['dot扩展到Plus','在对话之间持续工作的主动式助手，现向支持地区18岁以上的Plus用户开放。'],ko:['dot, Plus에서도 이용 가능','대화 사이에도 계속 일하는 선제형 어시스턴트. 지원 지역 18세 이상 Plus 사용자 대상.']},'https://help.openai.com/en/articles/6825453-chatgpt-release-notes',0,2],
@@ -682,7 +725,7 @@ function ptabs(){
  $('#ptabs').innerHTML=T.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${ptab===k}" aria-controls="pp-${k}" id="tab-${k}">${l}</button>`).join('');
  T.forEach(([k])=>{const p=$('#pp-'+k);p.classList.toggle('on',ptab===k);p.setAttribute('aria-labelledby','tab-'+k)});
 }
-const RELS={pricing:['/pricing','rPricing','rPricingD'],compare:['/compare','rCompare','rCompareD'],news:['/news','rNews','rNewsD'],guide:['/guide','rGuide','rGuideD']};
+const RELS={pricing:['/pricing','rPricing','rPricingD'],features:['/features','rFeatures','rFeaturesD'],compare:['/compare','rCompare','rCompareD'],news:['/news','rNews','rNewsD'],guide:['/guide','rGuide','rGuideD']};
 function rels(){
  document.querySelectorAll('nav[data-rel]').forEach(n=>{const me=n.dataset.rel;
   n.setAttribute('aria-label',u('relT'));
@@ -691,6 +734,169 @@ function rels(){
 function guide(){
  $('#guide').innerHTML=GUIDE.map(g=>`<div class="g"><h2 class="h">${esc(tx(g[0]))}</h2><p>${esc(tx(g[1]))}</p><ul>${g[2].map(x=>{const a=byId[x[0]];
   return `<li>${glyph(a.id,a.gl,a.c)}<a href="/ai/${a.id}" style="color:inherit">${esc(x[1])}</a><span>${money(x[2],x[3])}<small class="yr" style="text-align:right">${yearOf(x[2],x[3]).replace(/<[^>]+>/g,'')}</small></span></li>`}).join('')}</ul></div>`).join('');
+}
+/* ===================== AI機能比較表（公式の出典つき） =====================
+   書式：FEAT.<AIのid> = {srcs:{鍵:[名前,URL]}, cells:{項目:[無料セル, 有料セル]}}
+   セル：['o'|'p'|'x'|'u'|'n', 補足L(...)かnull, 出典の鍵]   o=○ p=△ x=× u=未確認(公式で確認できず推測しない) n=対象外
+   無料/有料の列は：無料＝そのAIの無料プラン、有料＝PTABLEの「標準」列のプラン。
+   月額料金（price）の行はPTABLEから自動で作るので書かない。確認日はFEAT_DATE。 */
+const FEAT_DATE='2026-12-08';
+const FI=[['price',L('月額料金','Monthly price','月费','월 요금')],['text',L('文章生成','Text writing','文本生成','글쓰기')],['imgGen',L('画像生成','Image generation','图像生成','이미지 생성')],['imgEdit',L('画像編集','Image editing','图像编辑','이미지 편집')],['video',L('動画生成','Video generation','视频生成','영상 생성')],['voice',L('音声会話','Voice chat','语音对话','음성 대화')],['search',L('Web検索','Web search','联网搜索','웹 검색')],['code',L('プログラミング','Coding','编程','프로그래밍')],['docs',L('資料作成','Documents and slides','资料制作','자료 작성')],['data',L('データ分析','Data analysis','数据分析','데이터 분석')],['connect',L('外部サービス連携','Connected apps','外部服务连接','외부 서비스 연동')],['agent',L('エージェント機能','Agent features','智能体功能','에이전트 기능')],['auto',L('業務自動化','Task automation','业务自动化','업무 자동화')],['memory',L('記憶機能','Memory','记忆功能','기억 기능')],['files',L('ファイル読み込み','File upload','文件读取','파일 읽기')],['ja',L('日本語対応','Japanese support','日语支持','일본어 지원')],['limit',L('利用回数・容量の制限','Usage and size limits','使用次数/容量限制','이용 횟수·용량 제한')]];
+const fO=(n,s)=>['o',n,s],fP=(n,s)=>['p',n,s],fX=(n,s)=>['x',n,s],fU=(n,s)=>['u',n,s],fN=(n)=>['n',n||null,null];
+const fUU=[fU(),fU()];
+const FEAT={
+chatgpt:{srcs:{a:['ChatGPT 料金ページ','https://chatgpt.com/pricing'],b:['ChatGPT の機能一覧（OpenAIヘルプ）','https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview'],c:['対応言語（OpenAIヘルプ）','https://help.openai.com/en/articles/8357869-how-to-change-your-language-setting-in-chatgpt']},cells:{
+ text:[fO(L('GPT-6.2 SolはPlus以上','GPT-6.2 Sol needs Plus or higher','GPT-6.2 Sol需Plus以上','GPT-6.2 Sol은 Plus 이상'),'a'),fO(L('GPT-6.2 Solと高度な推論モデル','GPT-6.2 Sol and advanced reasoning models','GPT-6.2 Sol与高级推理模型','GPT-6.2 Sol과 고급 추론 모델'),'a')],
+ imgGen:[fO(L('回数は少なめ（Goで増える）','Fewer images (more on Go)','次数较少（Go更多）','횟수 적음(Go에서 증가)'),'a'),fO(L('より複雑で正確な画像作成','More complex, accurate images','更复杂、更准确的图像','더 복잡하고 정확한 이미지'),'a')],
+ imgEdit:fUU,video:fUU,
+ voice:[fO(L('Goで音声チャットが増える','More voice chats on Go','Go的语音对话更多','Go에서 음성 대화 증가'),'a'),fO(L('音声モードでハンズフリー会話','Hands-free voice mode','语音模式可免提对话','음성 모드로 핸즈프리 대화'),'b')],
+ search:[fU(),fO(L('公式ヘルプに検索機能の記載あり','Search is listed in the official help','官方帮助中有搜索功能说明','공식 도움말에 검색 기능 기재'),'b')],
+ code:[fP(L('Codexは回数制限つき','Codex is limited','Codex有次数限制','Codex는 횟수 제한'),'a'),fO(L('Codexの利用枠が拡大','Expanded Codex usage','Codex用量扩大','Codex 사용량 확대'),'a')],
+ docs:fUU,
+ data:[fU(),fO(L('コードを実行して表計算の分析・グラフ化','Runs code to analyze and chart spreadsheets','运行代码分析表格并制图','코드로 스프레드시트 분석·차트화'),'b')],
+ connect:fUU,
+ agent:[fX(L('Dots（先回り型）はFreeで使えない','Dots is not on Free','Free不可使用Dots','Free에서는 Dots 사용 불가'),'a'),fO(L('Dots（先回り型アシスタント）','Dots, the proactive assistant','Dots（主动型助手）','Dots(선제형 어시스턴트)'),'a')],
+ auto:[fX(L('スケジュールタスクはFreeで使えない','Scheduled tasks not on Free','Free不可使用定时任务','Free에서는 예약 작업 불가'),'a'),fO(L('スケジュールタスク','Scheduled tasks','定时任务','예약 작업'),'a')],
+ memory:[fP(L('過去チャットの記憶は限定','Past-chat memory is limited','过往对话记忆有限','과거 대화 기억은 제한적'),'a'),fO(L('記憶とコンテキストが拡大','Expanded memory and context','记忆与上下文扩大','기억·컨텍스트 확대'),'a')],
+ files:[fU(),fO(L('アップロード拡大。入力は約320ページ分','More uploads, about 320 pages of input','上传增加，输入约320页','업로드 확대, 입력 약 320쪽'),'a')],
+ ja:[fO(L('日本語を公式にサポート','Japanese is officially supported','官方支持日语','일본어 공식 지원'),'c'),fO(L('日本語を公式にサポート','Japanese is officially supported','官方支持日语','일본어 공식 지원'),'c')],
+ limit:[fP(L('制限あり（回数・速度は状況で変動）','Limited (varies with demand)','有限制（随情况变动）','제한 있음(상황에 따라 변동)'),'a'),fP(L('総コンテキスト256K（約320ページ分の入力）','256K context, about 320 pages of input','总上下文256K（约320页）','총 컨텍스트 256K(입력 약 320쪽)'),'a')]}},
+claude:{srcs:{a:['Claude 料金ページ','https://claude.com/pricing'],b:['Claudeは画像を生成できますか（ヘルプ）','https://support.claude.com/en/articles/9002504-can-claude-produce-images'],c:['Claudeの対応言語（ヘルプ）','https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language']},cells:{
+ text:[fO(L('SonnetとHaikuが使える','Sonnet and Haiku included','可用Sonnet和Haiku','Sonnet·Haiku 이용 가능'),'a'),fO(L('Opusも使える','Opus included too','还可用Opus','Opus도 이용 가능'),'a')],
+ imgGen:[fX(L('写真やイラストは生成しない（図表はHTML/SVGで作成）','No photos or illustrations (diagrams via HTML/SVG)','不生成照片或插画（图表用HTML/SVG）','사진·일러스트는 생성하지 않음(도표는 HTML/SVG)'),'b'),fX(L('写真やイラストは生成しない（図表はHTML/SVGで作成）','No photos or illustrations (diagrams via HTML/SVG)','不生成照片或插画（图表用HTML/SVG）','사진·일러스트는 생성하지 않음(도표는 HTML/SVG)'),'b')],
+ imgEdit:fUU,video:fUU,
+ voice:[fO(L('音声モードあり','Voice mode included','含语音模式','음성 모드 포함'),'a'),fO(L('音声モードあり','Voice mode included','含语音模式','음성 모드 포함'),'a')],
+ search:[fO(L('Web検索あり','Web search included','含联网搜索','웹 검색 포함'),'a'),fO(L('Web検索とResearch','Web search and Research','联网搜索与Research','웹 검색·Research'),'a')],
+ code:[fX(L('Claude CodeはFreeで使えない','Claude Code not on Free','Free不可用Claude Code','Free에서는 Claude Code 불가'),'a'),fO(L('Claude Codeが使える','Claude Code included','含Claude Code','Claude Code 포함'),'a')],
+ docs:[fO(L('Claude Slides・Docs・Design','Claude Slides, Docs, Design','Claude Slides·Docs·Design','Claude Slides·Docs·Design'),'a'),fO(L('Slides・Docs・Sheets(β)','Slides, Docs, Sheets (beta)','Slides·Docs·Sheets(测试)','Slides·Docs·Sheets(베타)'),'a')],
+ data:[fP(L('コード実行は可。Claude Dataは有料のみ','Code execution yes; Claude Data is paid only','可执行代码；Claude Data仅付费','코드 실행 가능, Claude Data는 유료만'),'a'),fO(L('Claude Dataが使える','Claude Data included','含Claude Data','Claude Data 포함'),'a')],
+ connect:[fO(L('コネクタとデスクトップ拡張','Connectors and desktop extensions','连接器与桌面扩展','커넥터·데스크톱 확장'),'a'),fO(L('Microsoft 365・Google Workspace(β)・Chrome','Microsoft 365, Google Workspace (beta), Chrome','Microsoft 365·Google Workspace(测试)·Chrome','Microsoft 365·Google Workspace(베타)·Chrome'),'a')],
+ agent:[fP(L('コード実行・ファイル作成は可。タスク委任は有料','Runs code and makes files; task hand-off is paid','可运行代码/建文件；任务委派需付费','코드 실행·파일 생성 가능, 작업 위임은 유료'),'a'),fO(L('タスクの引き継ぎ・Claude in Chrome','Task hand-off and Claude in Chrome','任务委派与Claude in Chrome','작업 위임·Claude in Chrome'),'a')],
+ auto:[fX(L('タスクの予約はFreeで使えない','Scheduling not on Free','Free不可用任务定时','Free에서는 작업 예약 불가'),'a'),fO(L('タスクの引き継ぎ・予約','Hand off and schedule tasks','任务委派与定时','작업 위임·예약'),'a')],
+ memory:[fO(L('Memoryあり','Memory included','含记忆功能','Memory 포함'),'a'),fO(L('Memoryあり','Memory included','含记忆功能','Memory 포함'),'a')],
+ files:[fO(L('ファイルの作成・編集（コード実行）','Create and edit files with code execution','用代码执行创建/编辑文件','코드 실행으로 파일 생성·편집'),'a'),fO(L('ファイルの作成・編集（コード実行）','Create and edit files with code execution','用代码执行创建/编辑文件','코드 실행으로 파일 생성·편집'),'a')],
+ ja:[fO(L('Web・デスクトップで日本語に切替可','Japanese UI on web and desktop','网页/桌面端可切换日语','웹·데스크톱에서 일본어 전환'),'c'),fO(L('Web・デスクトップで日本語に切替可','Japanese UI on web and desktop','网页/桌面端可切换日语','웹·데스크톱에서 일본어 전환'),'c')],
+ limit:[fP(L('5時間ごと・週ごとの上限あり','Limits every 5 hours and week','每5小时与每周有上限','5시간·주간 한도 있음'),'a'),fP(L('Freeより多い。5時間ごと・週ごとの上限','More than Free; 5-hour and weekly limits','比Free多；5小时与每周上限','Free보다 많음, 5시간·주간 한도'),'a')]}},
+gemini:{srcs:{a:['Google AI プラン比較','https://gemini.google/subscriptions/'],b:['Gemini 対応言語（ヘルプ）','https://support.google.com/gemini/answer/14579026'],c:['Gemini リリースノート','https://gemini.google/release-notes/']},cells:{
+ text:[fO(L('質問・文章・アイデアに使える','For questions, writing and ideas','可用于提问、写作、创意','질문·글쓰기·아이디어'),'a'),fO(L('Gemini 4 Neonが使える','Gemini 4 Neon included','可用Gemini 4 Neon','Gemini 4 Neon 이용'),'a')],
+ imgGen:[fU(),fO(L('AI StudioでNano Banana Proが使える','Nano Banana Pro in AI Studio','AI Studio可用Nano Banana Pro','AI Studio에서 Nano Banana Pro'),'a')],
+ imgEdit:fUU,
+ video:[fU(),fO(L('Gemini Omni Flashが使える','Gemini Omni Flash included','可用Gemini Omni Flash','Gemini Omni Flash 이용'),'a')],
+ voice:fUU,
+ search:fUU,
+ code:[fU(),fO(L('AI Studio・Antigravity・Colab','AI Studio, Antigravity, Colab','AI Studio·Antigravity·Colab','AI Studio·Antigravity·Colab'),'a')],
+ docs:[fU(),fO(L('Gmail・Docs・Vidsで利用','In Gmail, Docs and Vids','可在Gmail·Docs·Vids使用','Gmail·Docs·Vids에서 이용'),'a')],
+ data:fUU,
+ connect:[fU(),fO(L('Gmail・Docsなど Google サービス','Gmail, Docs and other Google apps','Gmail·Docs等Google服务','Gmail·Docs 등 Google 서비스'),'a')],
+ agent:[fP(L('Tasks in Geminiは制限あり','Tasks in Gemini is limited','Tasks in Gemini有限制','Tasks in Gemini 제한'),'a'),fO(L('Tasks in Geminiが拡大','Expanded Tasks in Gemini','Tasks in Gemini扩大','Tasks in Gemini 확대'),'a')],
+ auto:[fP(L('Tasksは日本を含む6か国で無料提供','Tasks free in 6 countries incl. Japan','Tasks在含日本的6国免费','Tasks 일본 포함 6개국 무료'),'c'),fO(L('Tasks in Geminiが拡大','Expanded Tasks in Gemini','Tasks in Gemini扩大','Tasks in Gemini 확대'),'a')],
+ memory:fUU,
+ files:[fP(L('アップロードサイズは制限あり','Limited upload size','上传大小有限制','업로드 크기 제한'),'a'),fO(L('アップロードサイズが拡大','Expanded upload size','上传大小扩大','업로드 크기 확대'),'a')],
+ ja:[fO(L('日本語はサポート言語','Japanese is a supported language','日语为支持语言','일본어 지원 언어'),'b'),fO(L('日本語はサポート言語','Japanese is a supported language','日语为支持语言','일본어 지원 언어'),'b')],
+ limit:[fP(L('制限あり（Limited）','Limited','有限制','제한 있음'),'a'),fP(L('Freeより拡大。コンテキスト100万トークン','Expanded; 1M-token context','比Free扩大；100万token上下文','Free보다 확대, 컨텍스트 100만 토큰'),'a')]}},
+grok:{srcs:{a:['Grok 料金ページ','https://x.ai/pricing'],b:['Grok 製品ページ','https://x.ai/grok']},cells:{
+ text:[fO(L('チャットは回数制限つき','Chat with limits','聊天有次数限制','채팅(횟수 제한)'),'a'),fO(L('チャットが使える（Plusの4倍の利用量）','Chat with 4x Plus usage','聊天（用量为Plus的4倍）','채팅(Plus의 4배 사용량)'),'a')],
+ imgGen:[fP(L('回数制限つき（Limited）','Limited','有次数限制','횟수 제한'),'a'),fO(L('画像生成が使える','Image generation included','含图像生成','이미지 생성 포함'),'a')],
+ imgEdit:fUU,
+ video:[fX(L('Freeには含まれない','Not included on Free','Free不含','Free에는 미포함'),'a'),fO(L('動画生成が使える','Video generation included','含视频生成','영상 생성 포함'),'a')],
+ voice:[fU(),fO(L('音声（Ara・Eve・Leo・Rex・Sal）','Voices: Ara, Eve, Leo, Rex, Sal','语音（Ara·Eve·Leo·Rex·Sal）','음성(Ara·Eve·Leo·Rex·Sal)'),'b')],
+ search:fUU,
+ code:[fP(L('Grok Buildのエージェントは回数制限つき','Grok Build agent is limited','Grok Build智能体有限制','Grok Build 에이전트 횟수 제한'),'a'),fO(L('Grok Build・コードレビュー・コード置き場','Grok Build, code review, code hosting','Grok Build·代码审查·代码托管','Grok Build·코드 리뷰·코드 호스팅'),'a')],
+ docs:fUU,data:fUU,
+ connect:[fX(L('Grok BotはPremium以上','Grok Bot needs Premium','Grok Bot需Premium','Grok Bot은 Premium 이상'),'a'),fO(L('Grok BotでSlack・Teams・会議に参加','Grok Bot joins Slack, Teams, meetings','Grok Bot可加入Slack·Teams·会议','Grok Bot이 Slack·Teams·회의 참여'),'b')],
+ agent:[fP(L('Grok Buildのエージェントは回数制限つき','Grok Build agent is limited','Grok Build智能体有限制','Grok Build 에이전트 횟수 제한'),'a'),fO(L('クラウドエージェント','Cloud agents','云端智能体','클라우드 에이전트'),'a')],
+ auto:[fX(L('Freeには含まれない','Not included on Free','Free不含','Free에는 미포함'),'a'),fO(L('クラウドエージェントと自動化','Cloud agents and automations','云端智能体与自动化','클라우드 에이전트·자동화'),'a')],
+ memory:fUU,files:fUU,ja:fUU,
+ limit:[fP(L('制限あり（Limited）','Limited','有限制','제한 있음'),'a'),fP(L('Plusの4倍の利用量','4x Plus usage','Plus的4倍用量','Plus의 4배 사용량'),'a')]}},
+grokbot:{srcs:{a:['The X Subscription 料金','https://docs.x.ai/x-subscription/pricing'],b:['Grok 製品ページ','https://x.ai/grok'],c:['Grok 料金ページ','https://x.ai/pricing']},free:false,cells:{
+ text:[fN(),fU()],imgGen:[fN(),fU()],imgEdit:[fN(),fU()],video:[fN(),fU()],voice:[fN(),fU()],search:[fN(),fU()],code:[fN(),fU()],docs:[fN(),fU()],data:[fN(),fU()],files:[fN(),fU()],ja:[fN(),fU()],
+ connect:[fN(L('Premium以上に同梱（Free・Plusは対象外）','Premium and above only','仅Premium及以上','Premium 이상 포함'),'a'),fO(L('Slack・Teams・会議でチームと一緒に動く','Works with the team in Slack, Teams, meetings','在Slack·Teams·会议与团队协作','Slack·Teams·회의에서 팀과 함께 작업'),'b')],
+ agent:[fN(),fO(L('先回りして仕事を引き受ける','Proactively takes on work','主动接手工作','먼저 일을 맡아 처리'),'b')],
+ auto:[fN(),fO(L('クラウドエージェントと自動化（Premium）','Cloud agents and automations (Premium)','云端智能体与自动化（Premium）','클라우드 에이전트·자동화(Premium)'),'c')],
+ memory:[fN(),fO(L('仕事のやり方を学んでメモリに保存','Learns how you work and saves to memory','学习工作方式并存入记忆','일하는 방식을 학습해 메모리에 저장'),'b')],
+ limit:[fN(),fP(L('プランの週間利用枠から消費（別枠なし）','Draws from the plan weekly usage pool','从方案每周用量中扣除','요금제 주간 한도에서 차감'),'a')]}},
+duet:{srcs:{a:['Claude Duet 紹介（Anthropic）','https://www.claude.com/resources/articles/claude-duet']},free:false,cells:{
+ text:[fN(),fO(L('文章や音声で1つのスレッドで依頼','Type or talk in one ongoing thread','在同一线程用文字或语音提问','한 스레드에서 문자·음성으로 요청'),'a')],
+ imgGen:[fN(),fU()],imgEdit:[fN(),fU()],video:[fN(),fU()],search:[fN(),fU()],files:[fN(),fU()],
+ voice:[fN(),fO(L('音声でも話しかけられる','Voice messages supported','支持语音','음성으로도 대화'),'a')],
+ code:[fN(),fO(L('Webアプリの試作・作成などに対応','Prototypes and builds web apps','可做原型与网页应用','웹앱 시제품·제작 지원'),'a')],
+ docs:[fN(),fO(L('資料や財務モデルの作成など大きな作業','Larger jobs like decks and financial models','可做演示文稿、财务模型等大任务','자료·재무 모델 등 큰 작업'),'a')],
+ data:[fN(),fO(L('ダッシュボード作成・売上予測','Dashboards and sales forecasts','制作仪表盘、销售预测','대시보드·매출 예측'),'a')],
+ connect:[fN(),fO(L('6,000以上のコネクタ・プラグイン','Over 6,000 connectors and plugins','6000多个连接器与插件','6,000개 이상 커넥터·플러그인'),'a')],
+ agent:[fN(),fO(L('先に声をかけるプロアクティブなエージェント','Proactive agent that messages you first','主动联系你的智能体','먼저 말을 거는 에이전트'),'a')],
+ auto:[fN(),fO(L('離席中も作業を続け、毎朝まとめを送る','Works while you are away; morning brief','离开时继续工作，每早简报','자리를 비워도 작업, 매일 아침 요약'),'a')],
+ memory:[fN(),fO(L('Claudeの記憶・スキル・連携アプリを引き継ぐ','Carries over Claude memory, skills and apps','沿用Claude的记忆、技能与应用','Claude의 기억·스킬·연동 앱 이어받음'),'a')],
+ ja:[fN(),fU(L('研究プレビューは米国のPro・Max・Ultraが対象','Research preview for US Pro, Max, Ultra','研究预览仅面向美国Pro/Max/Ultra','연구 프리뷰는 미국 Pro·Max·Ultra 대상'),'a')],
+ limit:[fN(),fP(L('Claudeと利用枠を共有。待機リスト制','Shares Claude usage limits; waitlist','与Claude共享用量；需候补','Claude와 한도 공유, 대기자 명단'),'a')]}},
+deepseek:{srcs:{a:['DeepSeek API 料金・モデル','https://api-docs.deepseek.com/quick_start/pricing'],b:['DeepSeek 更新履歴','https://api-docs.deepseek.com/updates']},cells:{
+ text:[fO(L('公式アプリ（Web版）で利用','Official app and web','官方App与网页版','공식 앱·웹'),'b'),fO(L('APIで利用（従量課金）','Via API (pay as you go)','通过API（按量付费）','API로 이용(종량제)'),'a')],
+ imgGen:fUU,imgEdit:fUU,video:fUU,
+ voice:[fO(L('アプリに音声対話あり','App has voice interaction','App含语音交互','앱에 음성 대화 포함'),'b'),fO(L('音声合成・音声認識の単体API','Standalone TTS and ASR APIs','独立的语音合成/识别API','TTS·ASR 단독 API'),'b')],
+ search:[fO(L('アプリにWeb検索あり','App has web search','App含联网搜索','앱에 웹 검색 포함'),'b'),fO(L('APIでWeb検索ツールが使える','Web search tool in the API','API含联网搜索工具','API에서 웹 검색 도구'),'b')],
+ code:[fU(),fO(L('API：ツール呼び出し・FIM補完（β）','API: tool calls, FIM completion (beta)','API：工具调用、FIM补全（测试）','API: 도구 호출·FIM 완성(베타)'),'a')],
+ docs:fUU,data:fUU,connect:fUU,
+ agent:[fU(),fP(L('API：ツール呼び出しに対応','API: tool calls supported','API：支持工具调用','API: 도구 호출 지원'),'a')],
+ auto:fUU,memory:fUU,
+ files:[fO(L('アプリでファイル入力（PDF・Office・画像など）','App takes files (PDF, Office, images)','App可输入文件（PDF·Office·图片）','앱에서 파일 입력(PDF·Office·이미지)'),'b'),fO(L('APIでファイル入力','File input in the API','API支持文件输入','API 파일 입력'),'b')],
+ ja:fUU,
+ limit:[fU(),fP(L('API：コンテキスト1M・最大出力384K','API: 1M context, 384K max output','API：1M上下文、最大输出384K','API: 컨텍스트 1M, 최대 출력 384K'),'a')]}},
+muse:{srcs:{a:['Muse 購読の説明（Meta）','https://www.meta.com/help/subscriptions/1021145227643680/'],b:['How We Designed Muse（Meta）','https://introducing.muse.ai/'],c:['Muse 日本提供開始（Meta）','https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/']},cells:{
+ text:[fO(L('チャットで依頼できる','Ask in chat','可用聊天下达任务','채팅으로 요청'),'b'),fO(L('チャットで依頼できる','Ask in chat','可用聊天下达任务','채팅으로 요청'),'b')],
+ imgGen:fUU,imgEdit:fUU,video:fUU,
+ voice:[fU(L('高度な音声モードの日本提供は別途案内','Japan availability of voice mode to be announced','语音模式在日本的提供另行通知','음성 모드의 일본 제공은 별도 안내'),'c'),fU(L('高度な音声モードの日本提供は別途案内','Japan availability of voice mode to be announced','语音模式在日本的提供另行通知','음성 모드의 일본 제공은 별도 안내'),'c')],
+ search:[fO(L('ブラウザで検索・サイト操作','Searches and browses sites','用浏览器搜索与操作网站','브라우저로 검색·사이트 조작'),'b'),fO(L('ブラウザで検索・サイト操作','Searches and browses sites','用浏览器搜索与操作网站','브라우저로 검색·사이트 조작'),'b')],
+ code:[fO(L('ターミナルでコードを書き自分用ツールを作る','Writes code in a terminal to build tools','在终端写代码自建工具','터미널에서 코드를 써 도구 제작'),'b'),fO(L('ターミナルでコードを書き自分用ツールを作る','Writes code in a terminal to build tools','在终端写代码自建工具','터미널에서 코드를 써 도구 제작'),'b')],
+ docs:[fO(L('文書・PDF・Webページを作成','Makes documents, PDFs, web pages','可制作文档、PDF、网页','문서·PDF·웹페이지 작성'),'b'),fO(L('文書・PDF・Webページを作成','Makes documents, PDFs, web pages','可制作文档、PDF、网页','문서·PDF·웹페이지 작성'),'b')],
+ data:[fO(L('支出トラッカーなどのダッシュボードを作成','Builds dashboards such as spending trackers','可制作支出追踪等仪表盘','지출 트래커 등 대시보드 제작'),'b'),fO(L('支出トラッカーなどのダッシュボードを作成','Builds dashboards such as spending trackers','可制作支出追踪等仪表盘','지출 트래커 등 대시보드 제작'),'b')],
+ connect:[fO(L('Gmail・Googleカレンダー・Instagramなど','Gmail, Google Calendar, Instagram and more','Gmail·Google日历·Instagram等','Gmail·Google 캘린더·Instagram 등'),'c'),fO(L('Gmail・Googleカレンダー・Instagramなど','Gmail, Google Calendar, Instagram and more','Gmail·Google日历·Instagram等','Gmail·Google 캘린더·Instagram 등'),'c')],
+ agent:[fO(L('メール送信・予約・購入などを代行','Sends email, books, buys for you','代发邮件、预订、购买','메일 발송·예약·구매 대행'),'c'),fO(L('同左。電話代行は1日10回まで','Same; phone calls up to 10 a day','同左；电话代办每天10次','동일, 전화 대행 하루 10회'),'a')],
+ auto:[fO(L('アプリを閉じても作業を続ける','Keeps working after you close the app','关闭App后仍继续工作','앱을 닫아도 작업 지속'),'c'),fO(L('アプリを閉じても作業を続ける','Keeps working after you close the app','关闭App后仍继续工作','앱을 닫아도 작업 지속'),'c')],
+ memory:[fO(L('会話をまたいで記憶する','Remembers across chats','跨对话记忆','대화를 넘어 기억'),'c'),fO(L('会話をまたいで記憶する','Remembers across chats','跨对话记忆','대화를 넘어 기억'),'c')],
+ files:fUU,
+ ja:[fU(L('日本で提供開始（日本語の対応範囲は公式に明記なし）','Launched in Japan (Japanese scope not stated)','已在日本上线（日语范围未明确）','일본 제공 시작(일본어 범위는 명시 없음)'),'c'),fU(L('日本で提供開始（日本語の対応範囲は公式に明記なし）','Launched in Japan (Japanese scope not stated)','已在日本上线（日语范围未明确）','일본 제공 시작(일본어 범위는 명시 없음)'),'c')],
+ limit:[fP(L('週の利用上限あり（量は非公開）','Weekly limit (size not published)','每周有上限（额度未公开）','주간 한도 있음(양 비공개)'),'a'),fP(L('Power：週5億トークン・電話10回/日','Power: 500M tokens/week, 10 calls/day','Power：每周5亿token，电话10次/天','Power: 주 5억 토큰, 전화 하루 10회'),'a')]}}
+};
+
+const FT_DEF=['chatgpt','claude','gemini','grok'];
+let ftSel=FT_DEF.slice(),ftMode='paid';
+const MK={o:['○','mo'],p:['△','mp'],x:['×','mx'],u:['？','mu'],n:['—','mn']};
+const ftCol=(a)=>a.id==='deepseek'?5:3;
+function readFeatQuery(){const q=new URLSearchParams(location.search);
+ const ai=(q.get('ai')||'').split(',').filter(x=>byId[x]);ftSel=ai.length>=2?[...new Set(ai)]:FT_DEF.slice();
+ const m=q.get('m');ftMode=['paid','free','diff'].includes(m)?m:'paid'}
+function ftQuery(){const same=ftSel.length===FT_DEF.length&&ftSel.every((x,i)=>x===FT_DEF[i]);
+ const p=[];if(!same)p.push('ai='+ftSel.join(','));if(ftMode!=='paid')p.push('m='+ftMode);return p.length?'?'+p.join('&'):''}
+function ftCell(a,key,col){
+ const r=PTABLE.find(x=>x[0]===a.id);
+ if(key==='price'){const c=r[col?ftCol(a):1];
+  if(!c)return `<span class="mk mn" role="img" aria-label="${u('mkn')}">—</span><span class="nt">${u('ftNoFree')}</span>`;
+  const one=c.length>1;return `<strong>${price(one?c[1]:c[0],c[2],c[3])}</strong>${one?`<span class="nt">${esc(tx(c[0]))}</span>`:''}`}
+ const c=FEAT[a.id].cells[key][col],[sym,cls]=MK[c[0]];
+ const note=c[1]?tx(c[1]):(c[0]==='u'?u('mku'):(c[0]==='n'?u('ftNoFree'):''));
+ const s=c[2]&&FEAT[a.id].srcs[c[2]];
+ return `<span class="mk ${cls}" role="img" aria-label="${u('mk'+c[0])}">${sym}</span>${note?`<span class="nt">${esc(note)}</span>`:''}${s?`<a class="sref" href="${esc(s[1])}" target="_blank" rel="noopener" title="${esc(s[0])}">${u('ftSrc')}</a>`:''}`}
+function features(){
+ const sel=AIS.filter(a=>ftSel.includes(a.id));
+ $('#ftpick').innerHTML=AIS.map(a=>`<label class="ftchip">${'<input type="checkbox" value="'+a.id+'"'+(ftSel.includes(a.id)?' checked':'')+'>'}${glyph(a.id,a.gl,a.c)}<span>${esc(a.name)}</span></label>`).join('');
+ $('#ftmode').setAttribute('aria-label',u('ftModeA'));
+ $('#ftmode').innerHTML=[['paid',u('ftMp')],['free',u('ftMf')],['diff',u('ftMd')]].map(([k,l])=>`<button role="tab" data-m="${k}" aria-selected="${ftMode===k}">${l}</button>`).join('');
+ $('#ftleg').innerHTML=['o','p','x','u','n'].map(k=>`<li><span class="mk ${MK[k][1]}" aria-hidden="true">${MK[k][0]}</span>${u('mk'+k)}</li>`).join('')+`<li style="flex-basis:100%;color:var(--mute);font-size:13px">${u('ftLegN')}</li>`;
+ const sub=a=>{const r=PTABLE.find(x=>x[0]===a.id),pn=r[ftCol(a)]?esc(tx(r[ftCol(a)][0])):'';
+  return ftMode==='free'?u('ftMf'):ftMode==='paid'?u('ftPaid')+'：'+pn:u('ftFree')+' / '+u('ftPaid')+'：'+pn};
+ const cols=ftMode==='diff'?[0,1]:[ftMode==='free'?0:1];
+ let h=`<thead><tr><th class="rh" scope="col">${u('ftItem')}</th>${sel.map(a=>`<th scope="col"><a href="/ai/${a.id}">${esc(a.name)}</a><small>${sub(a)}</small></th>`).join('')}</tr></thead><tbody>`;
+ let unk=0,tot=0;
+ FI.forEach(([k,lab])=>{h+=`<tr><th class="rh" scope="row">${esc(tx(lab))}</th>`;
+  sel.forEach(a=>{
+   if(ftMode==='diff'){const c0=k==='price'?'':FEAT[a.id].cells[k][0][0],c1=k==='price'?'':FEAT[a.id].cells[k][1][0];
+    h+=`<td${k!=='price'&&c0!==c1?' class="df"':''}>${cols.map(c=>`<div class="dl"><b>${c?u('ftPaid'):u('ftFree')}</b><div>${ftCell(a,k,c)}</div></div>`).join('')}</td>`}
+   else h+=`<td>${ftCell(a,k,cols[0])}</td>`;
+   if(k!=='price')cols.forEach(c=>{tot++;if(FEAT[a.id].cells[k][c][0]==='u')unk++})});
+  h+='</tr>'});
+ $('#fttable').innerHTML=h+'</tbody>';
+ $('#ftsum').textContent=fill(u('ftSum'),{u:unk,t:tot});
+ $('#ftsrc').innerHTML=sel.map(a=>`<li><b>${esc(a.name)}</b>${Object.values(FEAT[a.id].srcs).map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</li>`).join('');
+ $('#ftstamp').textContent=fill(u('ftChk'),{d:dfull(FEAT_DATE)});
 }
 const SOON_BY=Object.fromEntries(SOON.map((s,i)=>[s[3],i]));
 /* ===================== SEO（title・description・canonical・OGP・構造化データをページごとに切り替え） ===================== */
@@ -701,6 +907,7 @@ const SEOP={
   pricing:['AI料金比較表【{y}年{m}月】ChatGPT・Claude・Gemini・Grok｜AI比較ナビ','ChatGPT料金・Claude料金・Gemini料金・Grok料金を月額・年額換算・APIの単価まで一覧で比較。無料プランから最上位プランまで、通常プランとAPI料金を切り替えて見比べられます。'],
   news:['AIニュース｜新モデル・AIグラス・料金改定の最新情報｜AI比較ナビ','ChatGPT・Claude・Gemini・Grokなどの新モデル発表、AIグラスなどのデバイス、料金改定のニュースを日本語でまとめて紹介。今後の予定も分かります。'],
   guide:['AIの選び方ガイド｜安く始める・仕事・開発者向けのおすすめAI｜AI比較ナビ','どのAIを選ぶか迷う人向けに、目的別におすすめのAIと料金をまとめました。月10ドル以下で始めたい人、仕事の資料づくり、APIを安く使いたい開発者まで。'],
+  features:['AI機能比較表｜ChatGPT・Claude・Gemini・Grokを17項目で無料・有料比較｜AI比較ナビ','ChatGPT・Claude・Gemini・Grok・DeepSeek・Museの機能を、料金・画像生成・音声会話・プログラミング・日本語対応など17項目で比較。無料と有料の違いも公式の出典つきで確認できます。'],
   compare:['AI比較｜ChatGPT・Claude・Geminiの最新アップデートを重要度つきで比較｜AI比較ナビ','ChatGPT・Claude・Gemini・Grok・DeepSeek・Museの最新アップデートを新しい順に一覧。★1〜3の重要度つきで、AIごとの料金プランも並べて確認できます。'],
   favorites:['お気に入りのAI｜AI比較ナビ','お気に入りに登録したAIの最新アップデートと料金をまとめて確認できるページです。'],
   ai:['{n}の料金プランと最新アップデート｜AI比較ナビ','{n}（{mk}）の料金は{ps}。最新アップデート{c}件を重要度つきで新しい順に掲載。月額・年額換算・API単価も日本語で比較できます。'],
@@ -709,6 +916,7 @@ const SEOP={
   pricing:['AI pricing comparison {y}: ChatGPT, Claude, Gemini, Grok | AI Compare Navi','Compare ChatGPT, Claude, Gemini and Grok pricing: monthly, yearly (×12) and API prices. Switch between regular plans and API prices, or see them side by side.'],
   news:['AI news: new models, AI glasses and price changes | AI Compare Navi','News on new AI models, AI glasses and devices, and price changes for ChatGPT, Claude, Gemini, Grok and more, including what is coming next.'],
   guide:['Which AI should you choose? Guide by goal | AI Compare Navi','Picks by goal: start cheap, write documents for work, or run an inexpensive API. Prices and updates for each recommendation.'],
+  features:['AI feature comparison: 17 items, free vs paid | AI Compare Navi','Compare ChatGPT, Claude, Gemini, Grok, DeepSeek and Muse on 17 items such as price, image generation, voice and coding, with free vs paid differences and official sources.'],
   compare:['Compare AI updates: ChatGPT, Claude, Gemini with importance ratings | AI Compare Navi','The latest updates for ChatGPT, Claude, Gemini, Grok, DeepSeek and Muse, newest first with a 1–3 star importance rating and each AI’s plans.'],
   favorites:['Your favorite AI | AI Compare Navi','Updates and pricing for the AI services you saved as favorites.'],
   ai:['{n} pricing plans and latest updates | AI Compare Navi','{n} ({mk}) pricing: {ps}. {c} latest updates, newest first with importance ratings, plus monthly, yearly and API prices.'],
@@ -717,6 +925,7 @@ const SEOP={
   pricing:['AI价格比较表（{y}年{m}月）ChatGPT・Claude・Gemini・Grok｜AI比较导航','比较ChatGPT、Claude、Gemini、Grok的价格：月费、年费折算与API单价，可在普通方案与API价格之间切换或并排对比。'],
   news:['AI新闻｜新模型、AI眼镜与价格调整｜AI比较导航','ChatGPT、Claude、Gemini、Grok等的新模型发布、AI眼镜等设备和价格调整新闻，并标注即将发生的事项。'],
   guide:['AI选择指南｜低价入门、工作、开发者推荐｜AI比较导航','按用途推荐AI及其价格：低价入门、工作资料撰写、低价使用API的开发者。'],
+  features:['AI功能比较表｜17项对比ChatGPT·Claude·Gemini·Grok免费与付费｜AI比较导航','按价格、图像生成、语音对话、编程、日语支持等17项比较主流AI，并显示免费与付费差异，附官方来源。'],
   compare:['AI比较｜ChatGPT・Claude・Gemini最新更新（含重要度）｜AI比较导航','按时间由新到旧列出ChatGPT、Claude、Gemini、Grok、DeepSeek、Muse的更新，附1–3星重要度，并显示各AI价格方案。'],
   favorites:['收藏的AI｜AI比较导航','集中查看已收藏AI的最新更新与价格。'],
   ai:['{n}价格方案与最新更新｜AI比较导航','{n}（{mk}）价格：{ps}。按时间列出{c}条最新更新并标注重要度，附月费、年费折算与API单价。'],
@@ -725,6 +934,7 @@ const SEOP={
   pricing:['AI 요금 비교표({y}년 {m}월) ChatGPT·Claude·Gemini·Grok｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok 요금을 월·연 환산·API 단가까지 비교. 일반 요금제와 API 요금을 전환하거나 나란히 볼 수 있습니다.'],
   news:['AI 뉴스｜새 모델·AI 글래스·요금 변경｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok 등의 새 모델, AI 글래스 등 기기, 요금 변경 소식과 예정된 일정을 정리했습니다.'],
   guide:['AI 선택 가이드｜저렴하게 시작·업무·개발자 추천｜AI 비교 내비','목적별 추천 AI와 요금: 저렴하게 시작, 업무 문서 작성, 저렴한 API가 필요한 개발자.'],
+  features:['AI 기능 비교표｜ChatGPT·Claude·Gemini·Grok 17개 항목 무료·유료 비교｜AI 비교 내비','요금, 이미지 생성, 음성 대화, 프로그래밍, 일본어 지원 등 17개 항목으로 주요 AI를 비교하고 무료·유료 차이를 공식 출처와 함께 보여 줍니다.'],
   compare:['AI 비교｜ChatGPT·Claude·Gemini 최신 업데이트(중요도 표시)｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok·DeepSeek·Muse의 업데이트를 최신순으로, 별 1~3개 중요도와 요금제와 함께 보여 줍니다.'],
   favorites:['즐겨찾기 AI｜AI 비교 내비','즐겨찾기한 AI의 최신 업데이트와 요금을 모아 봅니다.'],
   ai:['{n} 요금제와 최신 업데이트｜AI 비교 내비','{n}({mk}) 요금: {ps}. 최신 업데이트 {c}건을 중요도와 함께 최신순으로, 월·연 환산과 API 단가도 비교합니다.'],
@@ -752,7 +962,7 @@ function seoLd(view,info){
  if(info.path!=='/')crumbs.push({n:info.title.split(/[｜|]/)[0].trim(),p:info.path});
  const g=[{'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.n,item:SITE+c.p}))}];
  const list=(arr)=>({'@type':'ItemList',itemListElement:arr.map((x,i)=>Object.assign({'@type':'ListItem',position:i+1},x))});
- if(view==='home'||view==='pricing')g.push(list(AIS.map(a=>({name:a.name,url:SITE+'/ai/'+a.id}))));
+ if(view==='home'||view==='pricing'||view==='features')g.push(list(AIS.map(a=>({name:a.name,url:SITE+'/ai/'+a.id}))));
  else if(view==='news')g.push(list(NEWS.slice().sort((a,b)=>desc(a[0],b[0])).slice(0,10).map(n=>({name:tx(n[2])[0],url:n[3]}))));
  else if(view==='guide')g.push(list(GUIDE.map(x=>({name:tx(x[0])}))));
  else if(view==='compare'&&info.key==='ai'){const a=byId[cur];
@@ -772,11 +982,12 @@ function seo(){
  const ld=document.getElementById('ld');if(ld)ld.textContent=JSON.stringify(seoLd(curView,info));
 }
 
-const VIEWS=['home','compare','pricing','news','guide'];
+const VIEWS=['home','compare','pricing','features','news','guide'];
+const SIMPLE=['pricing','features','news','guide'];
 function normPath(p){p=(p||'/').replace(/\/+$/,'');return p||'/'}
-function isAppPath(p){p=normPath(p);return p==='/'||p==='/home'||p==='/pricing'||p==='/news'||p==='/guide'||p==='/compare'||p==='/favorites'||/^\/ai\/[a-z0-9-]+$/.test(p)}
+function isAppPath(p){p=normPath(p);return p==='/'||p==='/home'||SIMPLE.includes(p.slice(1))||p==='/compare'||p==='/favorites'||/^\/ai\/[a-z0-9-]+$/.test(p)}
 function pathOf(view){
- if(view==='pricing'||view==='news'||view==='guide')return '/'+view;
+ if(SIMPLE.includes(view))return '/'+view;
  if(view!=='compare')return '/';
  if(soon!==null){const s=SOON[soon];return s?'/ai/'+s[3]:'/compare'}
  if(cur==='fav')return '/favorites';
@@ -788,7 +999,7 @@ function readRoute(){
  if(VIEWS.includes(hash))return {view:hash,fromHash:true};
  const p=normPath(location.pathname);
  if(p==='/'||p==='/home')return {view:'home'};
- if(p==='/pricing'||p==='/news'||p==='/guide')return {view:p.slice(1)};
+ if(SIMPLE.includes(p.slice(1)))return {view:p.slice(1)};
  if(p==='/compare')return {view:'compare',cur:'all',soon:null};
  if(p==='/favorites')return {view:'compare',cur:'fav',soon:null};
  const m=p.match(/^\/ai\/([a-z0-9-]+)$/);
@@ -812,10 +1023,11 @@ function showView(v){
  document.querySelectorAll('header nav a').forEach(a=>{a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  seo();
 }
+function queryOf(view){return view==='features'?ftQuery():view==='pricing'&&ptab!=='plan'?'?tab='+ptab:''}
 function syncUrl(view,mode){
  const next=pathOf(view),curp=normPath(location.pathname);
- const qs=location.search||'';
- if(next===location.pathname&&!location.hash)return;
+ const qs=queryOf(view);
+ if(next===location.pathname&&qs===location.search&&!location.hash)return;
  const url=next+qs;
  if(mode==='push'&&next!==curp)history.pushState(null,'',url);
  else history.replaceState(null,'',url);
@@ -825,6 +1037,7 @@ function route(){
  if(r.unknown&&!r.fromHash&&normPath(location.pathname)!=='/'){
   history.replaceState(null,'','/'+(location.search||''));
  }
+ if(r.view==='features'){readFeatQuery();features()}
  applyCompare(r);
  showView(r.view);
  syncUrl(r.view,'replace');
@@ -842,7 +1055,7 @@ function search(q){
  $('#sres').innerHTML=[...r1,...r2].join('')||`<p style="margin:6px 4px;color:#5d5878">${u('notFound')}</p>`;
 }
 function pick(id){soon=null;cur=id;store.set('ai-pick',cur);chips();timeline();card()}
-function renderAll(){staticText();tiles();chips();itools();timeline();card();news();pricing();guide();rels();seo();$('#favn').textContent=favs.length;search($('#sq').value)}
+function renderAll(){staticText();features();tiles();chips();itools();timeline();card();news();pricing();guide();rels();seo();$('#favn').textContent=favs.length;search($('#sq').value)}
 
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ai-lang',lang);renderAll()});
 $('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;
@@ -853,6 +1066,10 @@ $('#card').addEventListener('click',e=>{if(!e.target.closest('#star'))return;
 $('#favbtn').addEventListener('click',()=>{pick('fav');go('compare')});
 $('#itools').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){imin=+b.dataset.m;itools();timeline()}});
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){ptab=b.dataset.tab;ptabs()}});
+$('#ftpick').addEventListener('change',e=>{const v=[...document.querySelectorAll('#ftpick input:checked')].map(i=>i.value);
+ if(v.length<2){$('#ftmsg').textContent=u('ftMin');e.target.checked=true;return}
+ $('#ftmsg').textContent='';ftSel=v;features();syncUrl('features','replace')});
+$('#ftmode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){ftMode=b.dataset.m;features();syncUrl('features','replace')}});
 $('#nf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ncat=b.dataset.c;news()}});
 $('#sbtn').addEventListener('click',()=>{const on=$('#sbar').classList.toggle('on');$('#sbtn').setAttribute('aria-expanded',on);if(on)$('#sq').focus()});
 $('#sq').addEventListener('input',e=>search(e.target.value));
