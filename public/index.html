@@ -10,6 +10,27 @@ window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-1R76RS4G75');
+/* SPAの画面切り替え（History API）を page_view として手動送信する。
+   GA4の拡張計測「ブラウザの履歴イベントに基づくページの変更」はこのストリームでは発火しなかったため（2026-12-08 確認）。
+   初回表示の page_view は上の config が送るので、パスが変わったときだけ送る（?tab= などのクエリ変更は数えない）。 */
+(function(){
+ var norm=function(p){p=(p||'/').replace(/\/+$/,'')||'/';return p==='/home'?'/':p};
+ var lastPath=norm(location.pathname),prevUrl=location.href,timer=null;
+ function check(){
+  timer=null;
+  var p=norm(location.pathname);
+  if(p===lastPath)return;
+  lastPath=p;
+  gtag('event','page_view',{page_title:document.title,page_location:location.href,page_referrer:prevUrl});
+  prevUrl=location.href;
+ }
+ function later(){ if(timer===null)timer=setTimeout(check,0); }
+ ['pushState','replaceState'].forEach(function(m){
+  var orig=history[m];
+  history[m]=function(){ var r=orig.apply(this,arguments); later(); return r; };
+ });
+ addEventListener('popstate',later);
+})();
 </script>
 <title>AI比較ナビ｜ChatGPT・Claude・Gemini・Grokの料金とアップデートを毎日比較</title>
 <meta name="description" id="md" content="ChatGPT・Claude・Gemini・Grok・DeepSeekなど主要AIの料金プラン（月額・年額換算）、最新アップデート、AIニュースを毎日更新。公式情報をもとに日本語でわかりやすく比較できるAI比較サイトです。">
