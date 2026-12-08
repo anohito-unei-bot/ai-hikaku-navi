@@ -26,5 +26,5 @@ Cloudflare Web Analytics で数えています。画面の切り替えは `/pric
 `https://aicomparenavi.com/?owner=on` を開くと、その端末のアクセスは数えなくなります（戻すときは `?owner=off`）。
 
 
-## 機能ページ（比較表・診断・変更履歴・実力比較）
+## 機能ページ（比較表・診断・変更履歴）
 データ構造と毎日の更新手順は [docs/データ構造と更新手順.md](docs/データ構造と更新手順.md) を参照。
