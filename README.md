@@ -24,3 +24,7 @@ GitHub に push すると Cloudflare Workers が自動で公開します（`wran
 ## アクセス解析
 Cloudflare Web Analytics で数えています。画面の切り替えは `/pricing`・`/news`・`/guide`・`/compare`・`/favorites`・`/ai/chatgpt` のようなパスとして記録されます。自分の端末では一度だけ
 `https://aicomparenavi.com/?owner=on` を開くと、その端末のアクセスは数えなくなります（戻すときは `?owner=off`）。
+
+
+## 機能ページ（比較表・診断・変更履歴・実力比較）
+データ構造と毎日の更新手順は [docs/データ構造と更新手順.md](docs/データ構造と更新手順.md) を参照。
