@@ -80,6 +80,7 @@ header nav a[aria-current=page]{color:var(--pu);border-color:var(--pu);font-weig
    <a href="/compare" data-v="compare" data-t="nCompare">AI比較</a>
    <a href="/pricing" data-v="pricing" data-t="nPricing">料金比較</a>
    <a href="/features" data-v="features" data-t="nFeatures">機能比較</a>
+   <a href="/diagnose" data-v="diagnose" data-t="nDiag">AI診断</a>
    <a href="/news" data-v="news" data-t="nNews">AIニュース</a>
    <a href="/guide" data-v="guide" data-t="nGuide">特集・解説</a>
   </nav>
@@ -148,6 +149,7 @@ header nav a[aria-current=page]{color:var(--pu);border-color:var(--pu);font-weig
  </div>
  <div class="wrap">
   <div class="tilesbox"><div class="tiles" id="tiles"></div></div>
+  <div class="dghome"><a href="/diagnose"><span data-t="dgHomeBtn"></span><small data-t="dgHomeSub"></small></a></div>
   <div class="cta"><a class="h" href="/pricing"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span data-t="cta">各AI料金比較表</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="m9 5 7 7-7 7"/></svg></a></div>
  </div>
  <div style="background:#fff;padding:26px 0 44px"><div class="wrap">
@@ -292,6 +294,16 @@ td.ai a{color:inherit;text-decoration:none}td.ai a:hover{text-decoration:underli
 </div>
 </section>
 
+<section class="view" id="v-diagnose">
+<div class="wrap page">
+ <div class="ph"><h1 class="h" data-t="dgTitle"></h1><p data-t="dgLead"></p></div>
+ <form class="box" id="dgform" autocomplete="off"></form>
+ <div id="dgres" aria-live="polite"></div>
+ <div class="box dgmeth"><h2 class="h" data-t="dgMethT" style="font-size:20px"></h2><ul id="dgmeth"></ul></div>
+ <nav class="rel" data-rel="diagnose"></nav>
+</div>
+</section>
+
 <section class="view" id="v-news">
 <style>
 .nf{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}
@@ -326,6 +338,29 @@ td.ai a{color:inherit;text-decoration:none}td.ai a:hover{text-decoration:underli
 footer{background:#16132b;color:#cfc9e8;padding:30px 0 40px;font-size:14px}
 footer .h{color:#fff;font-size:20px;margin-bottom:8px}
 footer p{margin:0 0 6px;max-width:70em}
+.dgq{border:0;margin:0 0 18px;padding:0}.dgq legend{font:800 18px/1.4 "M PLUS 1p","Noto Sans JP",sans-serif;margin-bottom:8px;padding:0}
+html[lang=zh] .dgq legend{font-family:"Noto Sans SC",sans-serif}html[lang=ko] .dgq legend{font-family:"Noto Sans KR",sans-serif}
+.dgopts{display:flex;flex-wrap:wrap;gap:8px}
+.dgopt{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.dgopt:has(input:checked){border-color:var(--pu);background:#f1ecff;box-shadow:inset 0 0 0 1px var(--pu)}
+.dgopt input{width:22px;height:22px;accent-color:#5b34d6;flex:none}
+.dgbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dgbtn button{min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--grad2);color:#fff;font:800 18px/1 "M PLUS 1p","Noto Sans JP",sans-serif;box-shadow:0 14px 28px -14px rgba(90,60,255,.8)}
+.dgbtn button.sub{background:#fff;color:#3d2a8a;border:1px solid var(--line);box-shadow:none;font-size:15px}
+.dgtop{border:2px solid var(--pu);border-radius:18px;padding:clamp(14px,2.4vw,24px);background:#fbfaff}
+.dgtop h3{margin:0 0 4px;font-size:clamp(22px,3.2vw,30px)}.dgtop .big{font:800 clamp(20px,2.6vw,26px)/1.3 "M PLUS 1p","Noto Sans JP",sans-serif;color:#5b34d6}
+.dgtop .meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:6px 0 12px;color:var(--mute);font-size:15px}
+.dgbar{height:12px;border-radius:8px;background:#e7e2f7;overflow:hidden;width:min(100%,320px)}.dgbar i{display:block;height:100%;background:var(--grad2)}
+.dgcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.dgcols h4{margin:0 0 4px;font-size:16px}.dgcols ul{margin:0;padding-left:1.2em;font-size:15px}.dgcols li{margin:2px 0}
+.dgalt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+.dgalt div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.dgalt b{display:block}.dgalt small{display:block;color:var(--mute);font-size:14px}
+.dgcombo{margin-top:14px;background:#fff6d6;border-radius:14px;padding:12px 16px;color:#4a3b00}.dgcombo b{display:block;font-size:17px}
+.dgmeth ul{margin:0;padding-left:1.2em;font-size:15px}.dgmeth li{margin:4px 0}
+.dghome{display:flex;justify-content:center;padding:6px 0 4px;margin:16px 0 12px}
+.dghome a{display:flex;flex-direction:column;align-items:center;gap:2px;width:min(100%,580px);min-height:84px;justify-content:center;padding:10px 20px;border-radius:24px;background:linear-gradient(90deg,#5b34d6,#d6204f);color:#fff;text-decoration:none;font:800 clamp(20px,2.8vw,30px)/1.25 "M PLUS 1p","Noto Sans JP",sans-serif;text-align:center;box-shadow:0 18px 34px -16px rgba(214,32,79,.7)}
+html[lang=zh] .dghome a{font-family:"Noto Sans SC",sans-serif}html[lang=ko] .dghome a{font-family:"Noto Sans KR",sans-serif}
+.dghome a small{font:500 15px/1.3 "Noto Sans JP",sans-serif}
 .ftchips{display:flex;flex-wrap:wrap;gap:8px}
 .ftchip{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;cursor:pointer}
 .ftchip:has(input:checked){border-color:var(--pu);background:#f1ecff;box-shadow:inset 0 0 0 1px var(--pu)}
@@ -357,7 +392,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px}footer nav a
 .rel a{display:block;height:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:64px}.rel a:hover{border-color:var(--pu)}.rel a b{display:block;color:#5b34d6;font-size:16px}.rel a span{display:block;font-size:14px;color:var(--mute)}
 .seo{background:#fff;padding:8px 0 44px}.seo .wrap>div{background:#f7f5ff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,28px)}.seo h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}.seo p{margin:0 0 10px;max-width:60em;font-size:16px}
 </style>
-<footer><div class="wrap"><div class="h" data-t="site">AI比較ナビ</div><nav aria-label="footer"><a href="/" data-t="nHome">ホーム</a><a href="/compare" data-t="nCompare">AI比較</a><a href="/pricing" data-t="nPricing">料金比較</a><a href="/features" data-t="nFeatures">機能比較</a><a href="/news" data-t="nNews">AIニュース</a><a href="/guide" data-t="nGuide">特集・解説</a></nav><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="/privacy.html" style="color:#cbb8ff">プライバシーポリシー</a>　<a href="/contact.html" style="color:#cbb8ff">お問い合わせ・運営者情報</a></p><p>© AI比較ナビ</p></div></footer>
+<footer><div class="wrap"><div class="h" data-t="site">AI比較ナビ</div><nav aria-label="footer"><a href="/" data-t="nHome">ホーム</a><a href="/compare" data-t="nCompare">AI比較</a><a href="/pricing" data-t="nPricing">料金比較</a><a href="/features" data-t="nFeatures">機能比較</a><a href="/diagnose" data-t="nDiag">AI診断</a><a href="/news" data-t="nNews">AIニュース</a><a href="/guide" data-t="nGuide">特集・解説</a></nav><p data-t="foot1"></p><p data-t="foot2"></p><p><a href="/privacy.html" style="color:#cbb8ff">プライバシーポリシー</a>　<a href="/contact.html" style="color:#cbb8ff">お問い合わせ・運営者情報</a></p><p>© AI比較ナビ</p></div></footer>
 
 <script>
 {
@@ -383,7 +418,8 @@ ja:{site:'AI比較ナビ',tagline:'主要AIサービスの料金・機能・特�
  foot1:'掲載内容は各社の公式発表と報道をもとに、2026年12月8日時点でまとめたものです。料金や提供範囲は変わることがあるため、契約前に各社の公式ページで確認してください。',foot2:'各サービス名・ロゴは各社の商標です。',
  notFound:'見つかりませんでした。',newsWord:'ニュース',NEW:'NEW',plan:'予定',approx:'約{y}円',offi:'公式 {y}',
   legT:'重要度の見方',imp3:'重要',imp2:'注目',imp1:'通常',leg3:'新しい主力モデルや新サービスの登場、大きな料金・プラン改定',leg2:'注目の機能追加、モデル更新、提供地域の拡大、終了の予告',leg1:'小さな改善、ベータや地域限定の機能、見た目の変更',legN:'重要度は当サイトの編集上の目安です。',impA:'重要度 {n}/3',fShow:'表示する重要度',f2:'★★以上',f3:'★★★のみ',yr:'年額（月×12）',yb:'年払い時',yrN:'年額は月額×12の単純計算です（無料は$0）。年払いのあるプランは実際の年額が変わります。例：Claude Proは年払いで月あたり約$17、年額は約$204。円は目安の換算額で、「公式」と付いた円は日本向け公式価格の月額×12です。',yrS:'年額は月額×12の単純計算（無料は$0）。年払いは金額が変わることがあります。',tPlan:'通常プラン',tApi:'API料金',tBoth:'並べて比較',tabsA:'料金の表示切り替え',bothT:'通常プランとAPI料金を並べて比較',bothL:'AIごとに、標準プラン（月額・年額換算）とAPIの単価を同じ行で見比べられます。',colStd:'標準プラン（月額）',colApi:'API（100万トークンあたり・入力 / 出力）',relT:'あわせて読みたい',rPricing:'各AIの料金比較表',rPricingD:'月額・年額換算・APIの単価を一覧で',rCompare:'AIごとの最新アップデート',rCompareD:'重要度つきで新しい順に',rNews:'AIニュース',rNewsD:'新モデル・デバイス・料金改定',rGuide:'目的別ガイド',rGuideD:'どのAIを選ぶか迷ったら',seoH:'AI比較ナビとは',seoP1:'AI比較ナビは、ChatGPT・Claude・Gemini・Grok・DeepSeek・Metaのアプリ「Muse」など、話題のAIサービスの料金プラン、アップデート、ニュースをまとめて比較できる日本語のサイトです。公式発表をもとに、毎日情報を更新しています。',seoP2:'「ChatGPTの料金はいくら？」「ClaudeやGeminiの最新アップデートは？」といった疑問に、月額・年額換算・APIの単価、重要度つきのアップデート履歴で答えます。英語・中国語・韓国語にも切り替えられます。',footN:'サイト内メニュー',hPricing:'ChatGPT・Claude・Geminiの料金プランを比較',hNews:'AIの最新ニュース',hAi:'AIごとの最新アップデート',
-  nFeatures:'機能比較',ftTitle:'AI機能比較表｜17項目を無料・有料で見比べる',ftLead:'比較したいAIを選ぶと、料金・文章生成・画像生成・音声会話・プログラミングなど17項目を横並びで確認できます。内容は各社の公式ページにもとづき、公式で確認できなかった項目は推測せず「未確認」と表示しています。',ftPick:'比較するAI（2つ以上選んでください）',ftModeA:'表示するプラン',ftMp:'有料プラン',ftMf:'無料プラン',ftMd:'無料と有料の違い',ftLegT:'記号の見方',mko:'対応',mkp:'一部・制限あり',mkx:'非対応',mku:'未確認',mkn:'対象外',ftLegN:'「未確認」は、公式の情報で確認できなかった項目です。推測では埋めていません。有料列は各AIの標準プラン（料金表の「標準」列）です。',ftFree:'無料',ftPaid:'有料',ftItem:'項目',ftChk:'最終確認：{d}',ftSrc:'出典',ftSrcT:'出典（各社の公式ページ）',ftSum:'未確認は{u}件（表示中の{t}件のうち）。公式で確認できた情報だけを載せています。',ftNoFree:'無料プランなし',ftMin:'比較するAIは2つ以上選んでください。',rFeatures:'AI機能比較表',rFeaturesD:'17項目を無料・有料で見比べる'},
+  nFeatures:'機能比較',ftTitle:'AI機能比較表｜17項目を無料・有料で見比べる',ftLead:'比較したいAIを選ぶと、料金・文章生成・画像生成・音声会話・プログラミングなど17項目を横並びで確認できます。内容は各社の公式ページにもとづき、公式で確認できなかった項目は推測せず「未確認」と表示しています。',ftPick:'比較するAI（2つ以上選んでください）',ftModeA:'表示するプラン',ftMp:'有料プラン',ftMf:'無料プラン',ftMd:'無料と有料の違い',ftLegT:'記号の見方',mko:'対応',mkp:'一部・制限あり',mkx:'非対応',mku:'未確認',mkn:'対象外',ftLegN:'「未確認」は、公式の情報で確認できなかった項目です。推測では埋めていません。有料列は各AIの標準プラン（料金表の「標準」列）です。',ftFree:'無料',ftPaid:'有料',ftItem:'項目',ftChk:'最終確認：{d}',ftSrc:'出典',ftSrcT:'出典（各社の公式ページ）',ftSum:'未確認は{u}件（表示中の{t}件のうち）。公式で確認できた情報だけを載せています。',ftNoFree:'無料プランなし',ftMin:'比較するAIは2つ以上選んでください。',rFeatures:'AI機能比較表',rFeaturesD:'17項目を無料・有料で見比べる',
+  nDiag:'AI診断',dgTitle:'あなたに最適なAI診断',dgLead:'6つの質問に答えるだけで、いまの条件に合うAIとプランが分かります。計算はすべてこのページ（ブラウザ）の中で行い、回答は送信も保存もしません。',dgHomeBtn:'あなたに最適なAIを診断する',dgHomeSub:'6つの質問・約1分・無料',q1:'Q1. いちばんの利用目的は？',q2:'Q2. 月額の予算は？',q3:'Q3. 必要な機能（いくつでも）',q4:'Q4. どのくらい使いますか？',q5:'Q5. 仕事用ですか、プライベート用ですか？',q6:'Q6. AIの知識レベルは？',p_text:'メール・文章づくり・調べもの',p_img:'画像づくり',p_code:'プログラミング',p_docs:'資料づくり・データ分析',p_auto:'仕事の自動化・AIに任せたい',p_talk:'音声での相談・日常の会話',b0:'無料だけ',b10:'〜$10（約1,600円）',b25:'〜$25（約4,000円）',b50:'〜$50（約8,000円）',b110:'〜$110（約17,600円）',b999:'上限なし（$200以上もOK）',f_light:'週に数回',f_daily:'毎日少しずつ',f_heavy:'毎日たくさん（長時間・大量）',w_work:'仕事',w_private:'プライベート',w_both:'両方',l_new:'初心者',l_mid:'ふつう',l_adv:'詳しい',dgRun:'診断する',dgReset:'やり直す',dgTop:'あなたへのおすすめ',dgFit:'適合度 {s}点（100点満点）',dgCost:'月額 {m}（年額換算 {y}）',dgWhy:'おすすめの理由',dgPro:'メリット',dgCon:'デメリット・注意',dgAlt:'ほかの候補',dgCombo:'併用のすすめ',dgComboT:'{a} ＋ {b}：合計 月額 {m}（年額換算 {y}）',dgComboWhy:'1つでは足りない「{f}」を、もう一方でおぎなえます（機能の一致度が{g}点から{h}点に上がります）。',dgNone:'予算内で条件に合うプランが見つかりませんでした。予算を上げるか、必要な機能を減らしてみてください。',w1:'必要な機能{n}件のうち、{k}件が○（公式で確認済み）です。',w2:'予算{b}以内で、月額{m}です。',w3:'利用頻度「{f}」に対する利用枠：{l}',w4:'無料プランから試せます。',c1:'未確認の項目が{n}件あります（点数は0として計算しています）。',c2:'「{f}」は{m}です。',c3:'利用枠：{l}',c4:'有料プランです。まず無料プランで試すのがおすすめです。',dgOpt:'プラン',dgFree:'無料',dgMethT:'診断の基準（特定のAIを優遇しません）',m1:'適合度は100点満点で、「機能の一致度70点」＋「予算15点」＋「利用頻度15点」です。',m2:'機能の一致度：選んだ機能（重み1）と、利用目的・仕事/プライベートから決めた関連機能（重み0.5）を、機能比較表の○=1・△=0.5・×=0・未確認=0 で重み付き平均します。',m3:'予算：予算内なら 15−7.5×（月額÷予算）点。予算を超えるプランは候補から外します。「無料だけ」は無料プランのみです。',m4:'利用頻度：週に数回＝どのプランでも満点、毎日＝標準プラン以上で満点、たくさん＝ヘビー以上で満点。足りない段ごとに7.5点引きます。',m5:'知識レベルは点数に使わず、説明の言葉と注意書きだけを変えます。',m6:'未確認の項目は0点で計算し、良いほうに推測しません。すべてのAIに同じ計算を使い、同点なら月額が安いほうを上にします。',m7:'併用：最有力の組み合わせで機能の一致度が10点以上上がり、合計が予算内のときだけ提案します。',m8:'データは機能比較表と料金表（各社の公式情報）です。診断は目安であり、契約前に各社の公式ページで確認してください。',e_new:'まずは無料プランで試し、足りなければ上のプランに進むのがおすすめです。',e_adv:'APIで使う場合は、料金比較表の「API料金」も確認してください。',rDiag:'AI診断',rDiagD:'6つの質問でおすすめを診断'},
 en:{site:'AI Compare Navi',tagline:'Prices, features and updates of major AI services in one place',nHome:'Home',nCompare:'Compare',nPricing:'Pricing',nNews:'AI News',nGuide:'Guides',fav:'Favorites',search:'e.g. price, Grok Bot, glasses',
  badge:'The go-to AI comparison',heroTitle:'Compare today’s top AI in one place',heroLead:'See prices, features and the latest updates for ChatGPT, Grok, Claude, DeepSeek and more, side by side.',cta:'AI pricing comparison',
  cmpTitle:'Compare: the latest updates for each AI',cmpLead:'Pick an AI to see its updates, newest first. Its plans appear on the right (below on phones).',
@@ -398,7 +434,8 @@ en:{site:'AI Compare Navi',tagline:'Prices, features and updates of major AI ser
  foot1:'Compiled from official announcements and news reports as of December 8, 2026. Prices and availability change, so check each official page before subscribing.',foot2:'Service names and logos are trademarks of their owners.',
  notFound:'No results.',newsWord:'News',NEW:'NEW',plan:'Upcoming',
   legT:'How to read importance',imp3:'Major',imp2:'Notable',imp1:'Minor',leg3:'New flagship models or services, and major price or plan changes',leg2:'Notable features, model updates, wider availability, and shutdown notices',leg1:'Small improvements, beta or region-limited features, visual changes',legN:'Importance is this site’s editorial guideline.',impA:'Importance {n} of 3',fShow:'Importance to show',f2:'★★ and up',f3:'★★★ only',yr:'Year (mo×12)',yb:'Billed yearly',yrN:'Yearly = monthly × 12 (Free is $0). Plans with yearly billing can cost differently in practice, e.g. Claude Pro is about $17/mo billed yearly, about $204 a year.',yrS:'Yearly = monthly × 12 (Free is $0). Yearly billing can differ.',tPlan:'Plans',tApi:'API prices',tBoth:'Side by side',tabsA:'Switch pricing view',bothT:'Plans and API prices side by side',bothL:'For each AI, compare the standard plan (monthly and yearly) and API prices in one row.',colStd:'Standard plan (monthly)',colApi:'API (per 1M tokens, input / output)',relT:'Keep reading',rPricing:'AI pricing comparison',rPricingD:'Monthly, yearly and API prices',rCompare:'Latest updates by AI',rCompareD:'Newest first, with importance',rNews:'AI News',rNewsD:'New models, devices, price changes',rGuide:'Guide by goal',rGuideD:'Not sure which AI to pick?',seoH:'About AI Compare Navi',seoP1:'AI Compare Navi puts the prices, updates and news of popular AI services side by side: ChatGPT, Claude, Gemini, Grok, DeepSeek and Meta’s Muse. It is based on official announcements and updated every day.',seoP2:'Find out how much ChatGPT costs, or what is new in Claude and Gemini, with monthly and yearly prices, API rates and an update history rated by importance. Switch the language to Japanese, English, Chinese or Korean.',footN:'Site menu',hPricing:'Compare ChatGPT, Claude and Gemini pricing',hNews:'Latest AI news',hAi:'Latest updates by AI',
-  nFeatures:'Features',ftTitle:'AI feature comparison: 17 items, free vs paid',ftLead:'Pick the AI services you want to compare and see 17 items side by side, including price, writing, images, voice and coding. Everything is based on each company’s official pages; items we could not confirm officially are shown as “Unconfirmed”, never guessed.',ftPick:'AI to compare (pick at least 2)',ftModeA:'Plan to show',ftMp:'Paid plan',ftMf:'Free plan',ftMd:'Free vs paid',ftLegT:'How to read the symbols',mko:'Supported',mkp:'Partly or limited',mkx:'Not supported',mku:'Unconfirmed',mkn:'Not applicable',ftLegN:'“Unconfirmed” means we could not confirm it from official information; we do not guess. The paid column is each AI’s standard plan (the “Standard” column of the pricing table).',ftFree:'Free',ftPaid:'Paid',ftItem:'Item',ftChk:'Last checked: {d}',ftSrc:'Source',ftSrcT:'Sources (official pages)',ftSum:'{u} unconfirmed among the {t} cells shown. Only officially confirmed information is listed.',ftNoFree:'No free plan',ftMin:'Please pick at least 2 AI services.',rFeatures:'AI feature comparison',rFeaturesD:'17 items, free vs paid'},
+  nFeatures:'Features',ftTitle:'AI feature comparison: 17 items, free vs paid',ftLead:'Pick the AI services you want to compare and see 17 items side by side, including price, writing, images, voice and coding. Everything is based on each company’s official pages; items we could not confirm officially are shown as “Unconfirmed”, never guessed.',ftPick:'AI to compare (pick at least 2)',ftModeA:'Plan to show',ftMp:'Paid plan',ftMf:'Free plan',ftMd:'Free vs paid',ftLegT:'How to read the symbols',mko:'Supported',mkp:'Partly or limited',mkx:'Not supported',mku:'Unconfirmed',mkn:'Not applicable',ftLegN:'“Unconfirmed” means we could not confirm it from official information; we do not guess. The paid column is each AI’s standard plan (the “Standard” column of the pricing table).',ftFree:'Free',ftPaid:'Paid',ftItem:'Item',ftChk:'Last checked: {d}',ftSrc:'Source',ftSrcT:'Sources (official pages)',ftSum:'{u} unconfirmed among the {t} cells shown. Only officially confirmed information is listed.',ftNoFree:'No free plan',ftMin:'Please pick at least 2 AI services.',rFeatures:'AI feature comparison',rFeaturesD:'17 items, free vs paid',
+  nDiag:'Find my AI',dgTitle:'Find the best AI for you',dgLead:'Answer six questions to see which AI and plan fit you. All calculations run in your browser; your answers are never sent or saved.',dgHomeBtn:'Find the best AI for you',dgHomeSub:'6 questions, about 1 minute, free',q1:'Q1. What is your main use?',q2:'Q2. What is your monthly budget?',q3:'Q3. Features you need (any number)',q4:'Q4. How much will you use it?',q5:'Q5. Work or personal?',q6:'Q6. How familiar are you with AI?',p_text:'Email, writing and research',p_img:'Making images',p_code:'Coding',p_docs:'Documents and data analysis',p_auto:'Automating work, delegating to AI',p_talk:'Voice help and daily chat',b0:'Free only',b10:'Up to $10',b25:'Up to $25',b50:'Up to $50',b110:'Up to $110',b999:'No limit ($200 and up is fine)',f_light:'A few times a week',f_daily:'A little every day',f_heavy:'A lot every day (long or heavy use)',w_work:'Work',w_private:'Personal',w_both:'Both',l_new:'Beginner',l_mid:'Intermediate',l_adv:'Advanced',dgRun:'Show my result',dgReset:'Start over',dgTop:'Our pick for you',dgFit:'Fit score {s} / 100',dgCost:'{m} per month ({y} a year)',dgWhy:'Why this pick',dgPro:'Strengths',dgCon:'Weak points and cautions',dgAlt:'Other candidates',dgCombo:'Using two together',dgComboT:'{a} + {b}: {m} per month in total ({y} a year)',dgComboWhy:'The other one covers “{f}”, which the first does not (feature match goes from {g} to {h}).',dgNone:'No plan within your budget matches. Try a higher budget or fewer required features.',w1:'{k} of your {n} needed features are ○ (officially confirmed).',w2:'Within your {b} budget at {m} a month.',w3:'Usage allowance for “{f}”: {l}',w4:'You can start on the free plan.',c1:'{n} items are unconfirmed (counted as 0 points).',c2:'“{f}” is {m}.',c3:'Usage allowance: {l}',c4:'This is a paid plan. Try the free plan first.',dgOpt:'Plan',dgFree:'Free',dgMethT:'How we score (no AI is favored)',m1:'The fit score is out of 100: feature match 70 + budget 15 + usage 15.',m2:'Feature match: the features you chose (weight 1) and related ones implied by your purpose and work/personal choice (weight 0.5), averaged using the feature table: ○ = 1, △ = 0.5, × = 0, unconfirmed = 0.',m3:'Budget: within budget, 15 − 7.5 × (monthly price ÷ budget). Plans over budget are dropped. “Free only” keeps free plans.',m4:'Usage: a few times a week = full points on any plan, daily = full on standard or higher, a lot = full on heavy or higher. Each missing step costs 7.5.',m5:'Your AI knowledge level does not change the score; it only changes the wording and cautions.',m6:'Unconfirmed items count as 0 and are never guessed in anyone’s favor. The same rule applies to every AI; ties go to the cheaper plan.',m7:'Pairs: shown only when a second AI raises the feature match by 10 points or more and the total stays within budget.',m8:'Data comes from the feature table and pricing table (official sources). Treat the result as a guide and check each official page before subscribing.',e_new:'Start on the free plan and move up only if it is not enough.',e_adv:'If you use the API, also check the API prices on the pricing page.',rDiag:'Find my AI',rDiagD:'Six questions, one recommendation'},
 zh:{site:'AI比较导航',tagline:'一站比较主流AI服务的价格、功能与特点',nHome:'首页',nCompare:'AI比较',nPricing:'价格比较',nNews:'AI新闻',nGuide:'专题',fav:'收藏',search:'例：价格、Grok Bot、眼镜',
  badge:'AI服务比较首选',heroTitle:'热门AI一站比较',heroLead:'ChatGPT、Grok、Claude、DeepSeek等主流AI服务的价格、功能和最新更新，一目了然。',cta:'各AI价格比较表',
  cmpTitle:'AI比较：所选AI的最新更新',cmpLead:'选择AI后，其更新会按时间由新到旧排列。右侧（手机在下方）显示该AI的价格方案。',
@@ -413,7 +450,8 @@ zh:{site:'AI比较导航',tagline:'一站比较主流AI服务的价格、功能�
  foot1:'内容根据各公司官方公告及报道整理，截至2026年12月8日。价格和提供范围可能变动，订阅前请确认官方页面。',foot2:'各服务名称及标志为其所有者的商标。',
  notFound:'没有找到结果。',newsWord:'新闻',NEW:'新',plan:'预定',
   legT:'重要度说明',imp3:'重要',imp2:'关注',imp1:'一般',leg3:'新旗舰模型或新服务发布，以及重大价格或方案调整',leg2:'值得关注的新功能、模型更新、提供地区扩大、终止预告',leg1:'小幅改进、测试版或限地区功能、外观调整',legN:'重要度为本站的编辑判断，仅供参考。',impA:'重要度 {n}/3',fShow:'显示的重要度',f2:'★★及以上',f3:'仅★★★',yr:'年费（月×12）',yb:'按年付',yrN:'年费为月费×12的简单折算（免费为$0）。按年付费的方案实际年费会不同，例如Claude Pro按年付约每月$17，全年约$204。',yrS:'年费为月费×12的简单折算（免费为$0），按年付费可能不同。',tPlan:'普通方案',tApi:'API价格',tBoth:'并排对比',tabsA:'切换价格视图',bothT:'普通方案与API价格并排对比',bothL:'每个AI在同一行对比标准方案（月费、年费折算）与API单价。',colStd:'标准方案（月费）',colApi:'API（每100万token，输入 / 输出）',relT:'延伸阅读',rPricing:'各AI价格比较表',rPricingD:'月费、年费折算与API单价',rCompare:'各AI最新更新',rCompareD:'按时间排序，附重要度',rNews:'AI新闻',rNewsD:'新模型、设备、价格调整',rGuide:'按用途选择',rGuideD:'不知道选哪个AI？',seoH:'关于AI比较导航',seoP1:'AI比较导航汇总ChatGPT、Claude、Gemini、Grok、DeepSeek以及Meta的Muse等热门AI服务的价格方案、更新和新闻，依据官方公告，每天更新。',seoP2:'ChatGPT多少钱？Claude、Gemini有什么新更新？本站用月费、年费折算、API单价和带重要度的更新记录来回答。可切换日语、英语、中文、韩语。',footN:'站内菜单',hPricing:'比较ChatGPT、Claude、Gemini的价格',hNews:'AI最新新闻',hAi:'各AI最新更新',
-  nFeatures:'功能比较',ftTitle:'AI功能比较表｜免费与付费17项对比',ftLead:'选择想比较的AI，即可并排查看价格、文本生成、图像生成、语音对话、编程等17项。内容依据各公司官方页面，官方无法确认的项目不做推测，标为“未确认”。',ftPick:'要比较的AI（请至少选2个）',ftModeA:'显示的方案',ftMp:'付费方案',ftMf:'免费方案',ftMd:'免费与付费的差异',ftLegT:'符号说明',mko:'支持',mkp:'部分/有限制',mkx:'不支持',mku:'未确认',mkn:'不适用',ftLegN:'“未确认”表示官方信息中无法确认，我们不做推测。付费列为各AI的标准方案（价格表“标准”列）。',ftFree:'免费',ftPaid:'付费',ftItem:'项目',ftChk:'最后确认：{d}',ftSrc:'来源',ftSrcT:'来源（各公司官方页面）',ftSum:'显示的{t}项中有{u}项未确认。仅列出官方确认的信息。',ftNoFree:'无免费方案',ftMin:'请至少选择2个AI。',rFeatures:'AI功能比较表',rFeaturesD:'免费与付费17项对比'},
+  nFeatures:'功能比较',ftTitle:'AI功能比较表｜免费与付费17项对比',ftLead:'选择想比较的AI，即可并排查看价格、文本生成、图像生成、语音对话、编程等17项。内容依据各公司官方页面，官方无法确认的项目不做推测，标为“未确认”。',ftPick:'要比较的AI（请至少选2个）',ftModeA:'显示的方案',ftMp:'付费方案',ftMf:'免费方案',ftMd:'免费与付费的差异',ftLegT:'符号说明',mko:'支持',mkp:'部分/有限制',mkx:'不支持',mku:'未确认',mkn:'不适用',ftLegN:'“未确认”表示官方信息中无法确认，我们不做推测。付费列为各AI的标准方案（价格表“标准”列）。',ftFree:'免费',ftPaid:'付费',ftItem:'项目',ftChk:'最后确认：{d}',ftSrc:'来源',ftSrcT:'来源（各公司官方页面）',ftSum:'显示的{t}项中有{u}项未确认。仅列出官方确认的信息。',ftNoFree:'无免费方案',ftMin:'请至少选择2个AI。',rFeatures:'AI功能比较表',rFeaturesD:'免费与付费17项对比',
+  nDiag:'AI诊断',dgTitle:'最适合你的AI诊断',dgLead:'回答6个问题，就能知道适合你的AI和方案。所有计算都在浏览器内完成，回答不会被发送或保存。',dgHomeBtn:'诊断最适合你的AI',dgHomeSub:'6个问题，约1分钟，免费',q1:'Q1. 最主要的用途？',q2:'Q2. 每月预算？',q3:'Q3. 需要的功能（可多选）',q4:'Q4. 使用频率？',q5:'Q5. 工作用还是个人用？',q6:'Q6. 对AI的了解程度？',p_text:'邮件、写作、查资料',p_img:'制作图片',p_code:'编程',p_docs:'制作资料、数据分析',p_auto:'工作自动化、交给AI',p_talk:'语音咨询与日常聊天',b0:'仅免费',b10:'最多$10',b25:'最多$25',b50:'最多$50',b110:'最多$110',b999:'不限（$200以上也可）',f_light:'每周几次',f_daily:'每天少量',f_heavy:'每天大量（长时间/大量）',w_work:'工作',w_private:'个人',w_both:'两者都有',l_new:'初学者',l_mid:'一般',l_adv:'熟悉',dgRun:'开始诊断',dgReset:'重新开始',dgTop:'为你推荐',dgFit:'适合度 {s} 分（满分100）',dgCost:'月费 {m}（年费折算 {y}）',dgWhy:'推荐理由',dgPro:'优点',dgCon:'缺点与注意',dgAlt:'其他候选',dgCombo:'组合使用建议',dgComboT:'{a} + {b}：合计月费 {m}（年费折算 {y}）',dgComboWhy:'第一个不具备的“{f}”可由另一个补足（功能匹配度由{g}分升至{h}分）。',dgNone:'预算内没有符合条件的方案。请提高预算或减少必需功能。',w1:'你需要的{n}项功能中，{k}项为○（官方已确认）。',w2:'在{b}预算内，月费{m}。',w3:'“{f}”使用频率对应的用量：{l}',w4:'可先从免费方案试用。',c1:'有{n}项未确认（按0分计算）。',c2:'“{f}”为{m}。',c3:'用量：{l}',c4:'这是付费方案，建议先试用免费方案。',dgOpt:'方案',dgFree:'免费',dgMethT:'诊断标准（不偏袒任何AI）',m1:'适合度满分100：功能匹配70分＋预算15分＋使用频率15分。',m2:'功能匹配：所选功能（权重1）与由用途及工作/个人推算出的相关功能（权重0.5），按功能比较表○=1、△=0.5、×=0、未确认=0加权平均。',m3:'预算：预算内得分 15−7.5×（月费÷预算）。超出预算的方案不作为候选。“仅免费”只看免费方案。',m4:'使用频率：每周几次=任何方案满分，每天=标准及以上满分，大量=重度及以上满分。每差一档扣7.5分。',m5:'对AI的了解程度不影响分数，只改变说明措辞与注意事项。',m6:'未确认项按0分计算，不做有利推测。对所有AI使用相同规则，同分时月费低者在前。',m7:'组合：仅当第二个AI使功能匹配度提高10分以上且合计在预算内时才建议。',m8:'数据来自功能比较表与价格表（各公司官方信息）。结果仅供参考，订阅前请确认官方页面。',e_new:'建议先用免费方案，不够再升级。',e_adv:'若通过API使用，请同时查看价格比较页的API价格。',rDiag:'AI诊断',rDiagD:'6个问题获得推荐'},
 ko:{site:'AI 비교 내비',tagline:'주요 AI 서비스의 요금·기능·특징을 한눈에 비교',nHome:'홈',nCompare:'AI 비교',nPricing:'요금 비교',nNews:'AI 뉴스',nGuide:'특집·해설',fav:'즐겨찾기',search:'예: 요금, Grok Bot, 글래스',
  badge:'AI 서비스 비교의 결정판',heroTitle:'화제의 AI를 한번에 비교',heroLead:'ChatGPT·Grok·Claude·DeepSeek 등 주요 AI 서비스의 요금·기능·최신 업데이트를 알기 쉽게 비교합니다.',cta:'AI 요금 비교표',
  cmpTitle:'AI 비교: 선택한 AI의 최신 업데이트',cmpLead:'AI를 선택하면 업데이트가 최신순으로 표시됩니다. 오른쪽(모바일은 아래)에는 요금제가 나옵니다.',
@@ -428,7 +466,8 @@ ko:{site:'AI 비교 내비',tagline:'주요 AI 서비스의 요금·기능·특�
  foot1:'2026년 12월 8일 기준 각 사 공식 발표와 보도를 바탕으로 정리했습니다. 요금과 제공 범위는 바뀔 수 있으니 가입 전 공식 페이지를 확인하세요.',foot2:'각 서비스명과 로고는 해당 회사의 상표입니다.',
  notFound:'결과가 없습니다.',newsWord:'뉴스',NEW:'NEW',plan:'예정',
   legT:'중요도 보는 법',imp3:'중요',imp2:'주목',imp1:'일반',leg3:'새 주력 모델·서비스 출시, 큰 요금·요금제 개편',leg2:'주목할 기능 추가, 모델 업데이트, 제공 지역 확대, 종료 예고',leg1:'작은 개선, 베타·일부 지역 한정 기능, 디자인 변경',legN:'중요도는 이 사이트의 편집 기준에 따른 참고 지표입니다.',impA:'중요도 {n}/3',fShow:'표시할 중요도',f2:'★★ 이상',f3:'★★★만',yr:'연(월×12)',yb:'연간 결제 시',yrN:'연 환산은 월 요금×12의 단순 계산입니다(무료는 $0). 연간 결제 요금제는 실제 금액이 다를 수 있습니다. 예: Claude Pro는 연간 결제 시 월 약 $17, 연 약 $204.',yrS:'연 환산은 월 요금×12의 단순 계산(무료는 $0). 연간 결제는 다를 수 있습니다.',tPlan:'일반 요금제',tApi:'API 요금',tBoth:'나란히 비교',tabsA:'요금 보기 전환',bothT:'일반 요금제와 API 요금 나란히 비교',bothL:'AI별로 표준 요금제(월·연 환산)와 API 단가를 한 줄에서 비교합니다.',colStd:'표준 요금제(월)',colApi:'API(100만 토큰당, 입력 / 출력)',relT:'함께 보기',rPricing:'AI 요금 비교표',rPricingD:'월·연 환산·API 단가',rCompare:'AI별 최신 업데이트',rCompareD:'최신순, 중요도 표시',rNews:'AI 뉴스',rNewsD:'새 모델·기기·요금 변경',rGuide:'목적별 가이드',rGuideD:'어떤 AI를 고를지 고민된다면',seoH:'AI 비교 내비 소개',seoP1:'AI 비교 내비는 ChatGPT·Claude·Gemini·Grok·DeepSeek, Meta의 Muse 등 화제의 AI 서비스의 요금제·업데이트·뉴스를 한곳에서 비교합니다. 공식 발표를 바탕으로 매일 갱신합니다.',seoP2:'ChatGPT 요금은 얼마인지, Claude와 Gemini의 최신 업데이트는 무엇인지 월·연 환산, API 단가, 중요도가 표시된 업데이트 이력으로 알려 드립니다. 일본어·영어·중국어·한국어로 전환할 수 있습니다.',footN:'사이트 메뉴',hPricing:'ChatGPT·Claude·Gemini 요금 비교',hNews:'AI 최신 뉴스',hAi:'AI별 최신 업데이트',
-  nFeatures:'기능 비교',ftTitle:'AI 기능 비교표｜무료·유료 17개 항목 비교',ftLead:'비교할 AI를 고르면 요금, 글쓰기, 이미지 생성, 음성 대화, 프로그래밍 등 17개 항목을 나란히 볼 수 있습니다. 각 회사의 공식 페이지를 근거로 하며, 공식으로 확인하지 못한 항목은 추측하지 않고 “미확인”으로 표시합니다.',ftPick:'비교할 AI(2개 이상 선택)',ftModeA:'표시할 요금제',ftMp:'유료 요금제',ftMf:'무료 요금제',ftMd:'무료와 유료의 차이',ftLegT:'기호 보는 법',mko:'지원',mkp:'일부·제한 있음',mkx:'미지원',mku:'미확인',mkn:'해당 없음',ftLegN:'“미확인”은 공식 정보로 확인하지 못한 항목이며 추측으로 채우지 않았습니다. 유료 열은 각 AI의 표준 요금제(요금표의 “표준” 열)입니다.',ftFree:'무료',ftPaid:'유료',ftItem:'항목',ftChk:'최종 확인: {d}',ftSrc:'출처',ftSrcT:'출처(각 사 공식 페이지)',ftSum:'표시 중인 {t}칸 가운데 미확인은 {u}칸입니다. 공식으로 확인된 정보만 실었습니다.',ftNoFree:'무료 요금제 없음',ftMin:'AI를 2개 이상 선택해 주세요.',rFeatures:'AI 기능 비교표',rFeaturesD:'무료·유료 17개 항목 비교'}
+  nFeatures:'기능 비교',ftTitle:'AI 기능 비교표｜무료·유료 17개 항목 비교',ftLead:'비교할 AI를 고르면 요금, 글쓰기, 이미지 생성, 음성 대화, 프로그래밍 등 17개 항목을 나란히 볼 수 있습니다. 각 회사의 공식 페이지를 근거로 하며, 공식으로 확인하지 못한 항목은 추측하지 않고 “미확인”으로 표시합니다.',ftPick:'비교할 AI(2개 이상 선택)',ftModeA:'표시할 요금제',ftMp:'유료 요금제',ftMf:'무료 요금제',ftMd:'무료와 유료의 차이',ftLegT:'기호 보는 법',mko:'지원',mkp:'일부·제한 있음',mkx:'미지원',mku:'미확인',mkn:'해당 없음',ftLegN:'“미확인”은 공식 정보로 확인하지 못한 항목이며 추측으로 채우지 않았습니다. 유료 열은 각 AI의 표준 요금제(요금표의 “표준” 열)입니다.',ftFree:'무료',ftPaid:'유료',ftItem:'항목',ftChk:'최종 확인: {d}',ftSrc:'출처',ftSrcT:'출처(각 사 공식 페이지)',ftSum:'표시 중인 {t}칸 가운데 미확인은 {u}칸입니다. 공식으로 확인된 정보만 실었습니다.',ftNoFree:'무료 요금제 없음',ftMin:'AI를 2개 이상 선택해 주세요.',rFeatures:'AI 기능 비교표',rFeaturesD:'무료·유료 17개 항목 비교',
+  nDiag:'AI 진단',dgTitle:'나에게 맞는 AI 진단',dgLead:'6가지 질문에 답하면 조건에 맞는 AI와 요금제를 알려 드립니다. 모든 계산은 브라우저 안에서 이루어지며 답변은 전송·저장되지 않습니다.',dgHomeBtn:'나에게 맞는 AI 진단하기',dgHomeSub:'질문 6개, 약 1분, 무료',q1:'Q1. 가장 큰 사용 목적은?',q2:'Q2. 월 예산은?',q3:'Q3. 필요한 기능(복수 선택)',q4:'Q4. 얼마나 사용하나요?',q5:'Q5. 업무용인가요, 개인용인가요?',q6:'Q6. AI에 대한 지식 수준은?',p_text:'메일·글쓰기·조사',p_img:'이미지 만들기',p_code:'프로그래밍',p_docs:'자료 작성·데이터 분석',p_auto:'업무 자동화·AI에게 맡기기',p_talk:'음성 상담·일상 대화',b0:'무료만',b10:'최대 $10',b25:'최대 $25',b50:'최대 $50',b110:'최대 $110',b999:'제한 없음($200 이상도 가능)',f_light:'주 몇 번',f_daily:'매일 조금씩',f_heavy:'매일 많이(장시간·대량)',w_work:'업무',w_private:'개인',w_both:'둘 다',l_new:'초보',l_mid:'보통',l_adv:'잘 앎',dgRun:'진단하기',dgReset:'다시 하기',dgTop:'추천 결과',dgFit:'적합도 {s}점(100점 만점)',dgCost:'월 {m}(연 환산 {y})',dgWhy:'추천 이유',dgPro:'장점',dgCon:'단점·주의',dgAlt:'다른 후보',dgCombo:'함께 쓰기 추천',dgComboT:'{a} + {b}: 합계 월 {m}(연 환산 {y})',dgComboWhy:'첫 번째에 없는 “{f}”를 다른 쪽이 보완합니다(기능 일치도 {g}점→{h}점).',dgNone:'예산 안에서 조건에 맞는 요금제가 없습니다. 예산을 높이거나 필요한 기능을 줄여 보세요.',w1:'필요한 기능 {n}개 중 {k}개가 ○(공식 확인)입니다.',w2:'예산 {b} 이내, 월 {m}입니다.',w3:'“{f}” 사용 빈도에 대한 사용량: {l}',w4:'무료 요금제로 시작할 수 있습니다.',c1:'미확인 항목이 {n}개 있습니다(0점으로 계산).',c2:'“{f}”는 {m}입니다.',c3:'사용량: {l}',c4:'유료 요금제입니다. 먼저 무료 요금제로 써 보세요.',dgOpt:'요금제',dgFree:'무료',dgMethT:'진단 기준(특정 AI를 우대하지 않음)',m1:'적합도는 100점 만점: 기능 일치 70점 + 예산 15점 + 사용 빈도 15점입니다.',m2:'기능 일치: 고른 기능(가중치 1)과 목적·업무/개인에서 정한 관련 기능(가중치 0.5)을 기능 비교표의 ○=1, △=0.5, ×=0, 미확인=0으로 가중 평균합니다.',m3:'예산: 예산 이내면 15−7.5×(월 요금÷예산)점. 예산을 넘는 요금제는 제외합니다. “무료만”은 무료 요금제만 봅니다.',m4:'사용 빈도: 주 몇 번=모든 요금제 만점, 매일=표준 이상 만점, 많이=헤비 이상 만점. 부족한 단계마다 7.5점 감점합니다.',m5:'지식 수준은 점수에 쓰지 않고 설명 문구와 주의사항만 바꿉니다.',m6:'미확인은 0점으로 계산하며 유리하게 추측하지 않습니다. 모든 AI에 같은 규칙을 쓰고 동점이면 월 요금이 낮은 쪽이 먼저입니다.',m7:'함께 쓰기: 두 번째 AI로 기능 일치도가 10점 이상 오르고 합계가 예산 이내일 때만 제안합니다.',m8:'데이터는 기능 비교표와 요금표(각 사 공식 정보)입니다. 결과는 참고용이며 가입 전 공식 페이지를 확인하세요.',e_new:'먼저 무료 요금제로 시작하고 부족하면 올리세요.',e_adv:'API로 쓴다면 요금 비교 페이지의 API 요금도 확인하세요.',rDiag:'AI 진단',rDiagD:'질문 6개로 추천 받기'}
 };
 
 /* ===================== AIとプラン ===================== */
@@ -725,7 +764,7 @@ function ptabs(){
  $('#ptabs').innerHTML=T.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${ptab===k}" aria-controls="pp-${k}" id="tab-${k}">${l}</button>`).join('');
  T.forEach(([k])=>{const p=$('#pp-'+k);p.classList.toggle('on',ptab===k);p.setAttribute('aria-labelledby','tab-'+k)});
 }
-const RELS={pricing:['/pricing','rPricing','rPricingD'],features:['/features','rFeatures','rFeaturesD'],compare:['/compare','rCompare','rCompareD'],news:['/news','rNews','rNewsD'],guide:['/guide','rGuide','rGuideD']};
+const RELS={pricing:['/pricing','rPricing','rPricingD'],features:['/features','rFeatures','rFeaturesD'],diagnose:['/diagnose','rDiag','rDiagD'],compare:['/compare','rCompare','rCompareD'],news:['/news','rNews','rNewsD'],guide:['/guide','rGuide','rGuideD']};
 function rels(){
  document.querySelectorAll('nav[data-rel]').forEach(n=>{const me=n.dataset.rel;
   n.setAttribute('aria-label',u('relT'));
@@ -898,6 +937,106 @@ function features(){
  $('#ftsrc').innerHTML=sel.map(a=>`<li><b>${esc(a.name)}</b>${Object.values(FEAT[a.id].srcs).map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('')}</li>`).join('');
  $('#ftstamp').textContent=fill(u('ftChk'),{d:dfull(FEAT_DATE)});
 }
+
+/* ===================== AI診断（計算はすべてブラウザ内。基準はページに表示） ===================== */
+const DG_PURP={text:['text','search'],img:['imgGen','imgEdit'],code:['code','agent','files'],docs:['docs','data','files'],auto:['agent','auto','connect'],talk:['voice','memory','text']};
+const DG_WORK=['docs','connect','data'],DG_PRIV=['voice','memory','imgGen'];
+const DG_FEATS=['imgGen','video','voice','search','docs','data','connect','agent','memory','ja'];
+const DG_BUD={b0:0,b10:10,b25:25,b50:50,b110:110,b999:1e9};
+const DG_VAL={o:1,p:.5,x:0,u:0,n:0};
+const usd=n=>'$'+fmtN(n);
+const yenTxt=n=>lang==='ja'?(n===0?'0円':fill(u('approx'),{y:yenOf(n)})):'';
+const moneyTxt=n=>usd(n)+(lang==='ja'&&n>0?'（'+yenTxt(n)+'）':'');
+const fLabel=k=>tx(FI.find(x=>x[0]===k)[1]);
+const rank={o:3,p:2,x:1,u:0,n:0};
+function dgCands(){
+ const out=[];
+ AIS.forEach(a=>{if(a.id==='duet'||a.id==='grokbot')return;
+  const r=PTABLE.find(x=>x[0]===a.id);
+  [[1,0],[3,1],[4,2],[5,3]].forEach(([ci,tier])=>{const c=r[ci];let name,pr,off,yb;
+   if(!c){return}
+   if(c.length>1){name=tx(c[0]);pr=tx(c[1]);off=c[2];yb=c[3]}else{name=u('dgFree');pr=tx(c[0])}
+   if(a.id==='deepseek'&&tier===0){pr='$0';name=u('dgFree')}
+   const m=/^\$([\d.,]+)$/.exec(pr);if(!m)return;
+   out.push({a,tier,name,price:+m[1].replace(/,/g,''),off,yb})})});
+ return out}
+function dgVal(cand,key){
+ const col=cand.tier===0?0:1,cell=FEAT[cand.a.id].cells[key][col];let m=cell[0];
+ if(cand.a.id==='grok'&&col===1){const b=FEAT.grokbot.cells[key][1][0];if(rank[b]>rank[m])m=b}
+ return m}
+function dgNeeds(ans){
+ const w={};const add=(k,v)=>{w[k]=Math.max(w[k]||0,v)};
+ (DG_PURP[ans.purpose]||[]).forEach(k=>add(k,.5));
+ if(ans.use==='work'||ans.use==='both')DG_WORK.forEach(k=>add(k,.5));
+ if(ans.use==='private'||ans.use==='both')DG_PRIV.forEach(k=>add(k,.5));
+ ans.feats.forEach(k=>add(k,1));
+ return w}
+function dgCover(cands,needs){ // 機能一致度 0..1
+ const keys=Object.keys(needs);let s=0,tot=0,unk=0;
+ keys.forEach(k=>{const best=Math.max(...cands.map(c=>DG_VAL[dgVal(c,k)]));s+=needs[k]*best;tot+=needs[k];if(cands.every(c=>dgVal(c,k)==='u'))unk++});
+ return tot?s/tot:0}
+function dgScore(c,ans,needs){
+ const keys=Object.keys(needs);let s=0,tot=0,unk=0;
+ keys.forEach(k=>{const v=dgVal(c,k);s+=needs[k]*DG_VAL[v];tot+=needs[k];if(v==='u')unk++});
+ const cover=tot?s/tot:0,bud=DG_BUD[ans.budget];
+ const budget=c.price===0?15:15-7.5*(c.price/bud);
+ const need={light:0,daily:1,heavy:2}[ans.freq];
+ const freq=c.tier>=need?15:Math.max(0,15-7.5*(need-c.tier));
+ return {c,cover,unk,score:70*cover+budget+freq,keys}}
+function dgRun(ans){
+ const needs=dgNeeds(ans),bud=DG_BUD[ans.budget];
+ let cands=dgCands().filter(c=>c.price<=bud&&(ans.budget!=='b0'||c.price===0));
+ const sc=cands.map(c=>dgScore(c,ans,needs)).sort((x,y)=>y.score-x.score||x.c.price-y.c.price||AIS.indexOf(x.c.a)-AIS.indexOf(y.c.a));
+ // 1つのAIにつき最高点のプランだけ
+ const seen=new Set(),uniq=sc.filter(x=>seen.has(x.c.a.id)?false:(seen.add(x.c.a.id),true));
+ return {needs,uniq,bud}}
+const dgPlanName=c=>c.a.name+' '+c.name;
+function dgReasons(top,ans,needs){
+ const keys=top.keys,ok=keys.filter(k=>dgVal(top.c,k)==='o');
+ const why=[fill(u('w1'),{n:keys.length,k:ok.length})];
+ why.push(top.c.price===0?u('w4'):fill(u('w2'),{b:ans.budget==='b999'?'∞':usd(DG_BUD[ans.budget]),m:usd(top.c.price)}));
+ const lim=FEAT[top.c.a.id].cells.limit[top.c.tier===0?0:1][1];
+ if(lim)why.push(fill(u('w3'),{f:u('f_'+ans.freq),l:tx(lim)}));
+ const pro=ok.slice(0,4).map(k=>fLabel(k)+'：'+(FEAT[top.c.a.id].cells[k][top.c.tier===0?0:1][1]?tx(FEAT[top.c.a.id].cells[k][top.c.tier===0?0:1][1]):u('mko')));
+ const con=[];
+ keys.forEach(k=>{const v=dgVal(top.c,k);if(v==='p'||v==='x')con.push(fill(u('c2'),{f:fLabel(k),m:u('mk'+v)}))});
+ if(top.unk)con.push(fill(u('c1'),{n:top.unk}));
+ if(lim)con.push(fill(u('c3'),{l:tx(lim)}));
+ if(top.c.price>0)con.push(u('c4'));
+ if(ans.level==='new')con.push(u('e_new'));if(ans.level==='adv')con.push(u('e_adv'));
+ return {why,pro,con}}
+function dgPlanLine(c){return fill(u('dgCost'),{m:moneyTxt(c.price),y:moneyTxt(c.price*12)})}
+function dgShow(ans){
+ const {needs,uniq,bud}=dgRun(ans),R=$('#dgres');
+ if(!uniq.length){R.innerHTML=`<div class="box"><p>${u('dgNone')}</p></div>`;return}
+ const top=uniq[0],rs=dgReasons(top,ans,needs);
+ const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+ let combo='';
+ const allC=dgCands().filter(c=>c.price<=bud&&(ans.budget!=='b0'||c.price===0));
+ const base=dgCover([top.c],needs);let best=null;
+ allC.forEach(c2=>{if(c2.a.id===top.c.a.id)return;const tot=top.c.price+c2.price;if(tot>bud)return;
+  const g=dgCover([top.c,c2],needs);if(g-base>=.1&&(!best||g>best.g||(g===best.g&&tot<best.tot)))best={c2,g,tot}});
+ if(best){const missing=Object.keys(needs).filter(k=>DG_VAL[dgVal(top.c,k)]<DG_VAL[dgVal(best.c2,k)]).sort((a,b)=>needs[b]-needs[a]);
+  combo=`<div class="dgcombo"><b>${u('dgCombo')}</b>${esc(fill(u('dgComboT'),{a:dgPlanName(top.c),b:dgPlanName(best.c2),m:moneyTxt(best.tot),y:moneyTxt(best.tot*12)}))}<br>${esc(fill(u('dgComboWhy'),{f:missing.slice(0,3).map(fLabel).join(' / '),g:Math.round(base*70),h:Math.round(best.g*70)}))}</div>`}
+ const alts=uniq.slice(1,4).map(x=>`<div><b>${esc(dgPlanName(x.c))}</b><small>${esc(dgPlanLine(x.c))}</small><small>${esc(fill(u('dgFit'),{s:Math.round(x.score)}))}</small></div>`).join('');
+ R.innerHTML=`<div class="box dgtop"><h3 class="h">${u('dgTop')}</h3><div class="big">${esc(dgPlanName(top.c))}</div>
+  <div class="meta"><span>${esc(dgPlanLine(top.c))}</span><span>${esc(fill(u('dgFit'),{s:Math.round(top.score)}))}</span></div><div class="dgbar" aria-hidden="true"><i style="width:${Math.round(top.score)}%"></i></div>
+  <div class="dgcols"><div><h4>${u('dgWhy')}</h4>${li(rs.why)}</div><div><h4>${u('dgPro')}</h4>${li(rs.pro.length?rs.pro:[u('mku')])}</div><div><h4>${u('dgCon')}</h4>${li(rs.con.length?rs.con:['—'])}</div></div>${combo}
+  <p class="note"><a href="/ai/${top.c.a.id}">${esc(top.c.a.name)}</a> ・ <a href="/features?ai=${top.c.a.id},${(uniq[1]||top).c.a.id}">${u('nFeatures')}</a> ・ <a href="${esc(top.c.a.url)}" target="_blank" rel="noopener">${u('official')}</a></p></div>
+  ${alts?`<div class="box"><h2 class="h" style="font-size:20px">${u('dgAlt')}</h2><div class="dgalt">${alts}</div></div>`:''}`;
+ R.scrollIntoView({behavior:'smooth',block:'start'})}
+function dgForm(){
+ const radio=(name,items,def)=>`<div class="dgopts">${items.map(([v,l])=>`<label class="dgopt"><input type="radio" name="${name}" value="${v}"${v===def?' checked':''}>${l}</label>`).join('')}</div>`;
+ const keep=(()=>{const f=$('#dgform');if(!f||!f.elements.purpose)return null;const o={};['purpose','budget','freq','use','level'].forEach(n=>o[n]=f.elements[n].value);o.feats=[...f.querySelectorAll('input[name=feat]:checked')].map(i=>i.value);return o})()||{purpose:'text',budget:'b25',freq:'daily',use:'both',level:'mid',feats:['ja']};
+ $('#dgform').innerHTML=`<fieldset class="dgq"><legend>${u('q1')}</legend>${radio('purpose',['text','img','code','docs','auto','talk'].map(k=>[k,u('p_'+k)]),keep.purpose)}</fieldset>
+ <fieldset class="dgq"><legend>${u('q2')}</legend>${radio('budget',Object.keys(DG_BUD).map(k=>[k,u(k)]),keep.budget)}</fieldset>
+ <fieldset class="dgq"><legend>${u('q3')}</legend><div class="dgopts">${DG_FEATS.map(k=>`<label class="dgopt"><input type="checkbox" name="feat" value="${k}"${keep.feats.includes(k)?' checked':''}>${esc(fLabel(k))}</label>`).join('')}</div></fieldset>
+ <fieldset class="dgq"><legend>${u('q4')}</legend>${radio('freq',['light','daily','heavy'].map(k=>[k,u('f_'+k)]),keep.freq)}</fieldset>
+ <fieldset class="dgq"><legend>${u('q5')}</legend>${radio('use',['work','private','both'].map(k=>[k,u('w_'+k)]),keep.use)}</fieldset>
+ <fieldset class="dgq"><legend>${u('q6')}</legend>${radio('level',['new','mid','adv'].map(k=>[k,u('l_'+k)]),keep.level)}</fieldset>
+ <div class="dgbtn"><button type="submit">${u('dgRun')}</button><button type="reset" class="sub">${u('dgReset')}</button></div>`;
+ $('#dgmeth').innerHTML=['m1','m2','m3','m4','m5','m6','m7','m8'].map(k=>`<li>${u(k)}</li>`).join('');
+}
 const SOON_BY=Object.fromEntries(SOON.map((s,i)=>[s[3],i]));
 /* ===================== SEO（title・description・canonical・OGP・構造化データをページごとに切り替え） ===================== */
 const SITE='https://aicomparenavi.com';
@@ -907,6 +1046,7 @@ const SEOP={
   pricing:['AI料金比較表【{y}年{m}月】ChatGPT・Claude・Gemini・Grok｜AI比較ナビ','ChatGPT料金・Claude料金・Gemini料金・Grok料金を月額・年額換算・APIの単価まで一覧で比較。無料プランから最上位プランまで、通常プランとAPI料金を切り替えて見比べられます。'],
   news:['AIニュース｜新モデル・AIグラス・料金改定の最新情報｜AI比較ナビ','ChatGPT・Claude・Gemini・Grokなどの新モデル発表、AIグラスなどのデバイス、料金改定のニュースを日本語でまとめて紹介。今後の予定も分かります。'],
   guide:['AIの選び方ガイド｜安く始める・仕事・開発者向けのおすすめAI｜AI比較ナビ','どのAIを選ぶか迷う人向けに、目的別におすすめのAIと料金をまとめました。月10ドル以下で始めたい人、仕事の資料づくり、APIを安く使いたい開発者まで。'],
+  diagnose:['あなたに最適なAI診断｜ChatGPT・Claude・Geminiから6問で選ぶ｜AI比較ナビ','利用目的・月額予算・必要な機能・頻度など6つの質問に答えるだけで、ChatGPT・Claude・Gemini・Grokなどから最適なAIとプランを診断。無料で使えて、計算はブラウザ内で完結します。'],
   features:['AI機能比較表｜ChatGPT・Claude・Gemini・Grokを17項目で無料・有料比較｜AI比較ナビ','ChatGPT・Claude・Gemini・Grok・DeepSeek・Museの機能を、料金・画像生成・音声会話・プログラミング・日本語対応など17項目で比較。無料と有料の違いも公式の出典つきで確認できます。'],
   compare:['AI比較｜ChatGPT・Claude・Geminiの最新アップデートを重要度つきで比較｜AI比較ナビ','ChatGPT・Claude・Gemini・Grok・DeepSeek・Museの最新アップデートを新しい順に一覧。★1〜3の重要度つきで、AIごとの料金プランも並べて確認できます。'],
   favorites:['お気に入りのAI｜AI比較ナビ','お気に入りに登録したAIの最新アップデートと料金をまとめて確認できるページです。'],
@@ -916,6 +1056,7 @@ const SEOP={
   pricing:['AI pricing comparison {y}: ChatGPT, Claude, Gemini, Grok | AI Compare Navi','Compare ChatGPT, Claude, Gemini and Grok pricing: monthly, yearly (×12) and API prices. Switch between regular plans and API prices, or see them side by side.'],
   news:['AI news: new models, AI glasses and price changes | AI Compare Navi','News on new AI models, AI glasses and devices, and price changes for ChatGPT, Claude, Gemini, Grok and more, including what is coming next.'],
   guide:['Which AI should you choose? Guide by goal | AI Compare Navi','Picks by goal: start cheap, write documents for work, or run an inexpensive API. Prices and updates for each recommendation.'],
+  diagnose:['Find the best AI for you: a 6-question guide to ChatGPT, Claude, Gemini | AI Compare Navi','Answer six questions about your use, budget, needed features and usage to get a recommended AI and plan from ChatGPT, Claude, Gemini, Grok and more. Free; everything runs in your browser.'],
   features:['AI feature comparison: 17 items, free vs paid | AI Compare Navi','Compare ChatGPT, Claude, Gemini, Grok, DeepSeek and Muse on 17 items such as price, image generation, voice and coding, with free vs paid differences and official sources.'],
   compare:['Compare AI updates: ChatGPT, Claude, Gemini with importance ratings | AI Compare Navi','The latest updates for ChatGPT, Claude, Gemini, Grok, DeepSeek and Muse, newest first with a 1–3 star importance rating and each AI’s plans.'],
   favorites:['Your favorite AI | AI Compare Navi','Updates and pricing for the AI services you saved as favorites.'],
@@ -925,6 +1066,7 @@ const SEOP={
   pricing:['AI价格比较表（{y}年{m}月）ChatGPT・Claude・Gemini・Grok｜AI比较导航','比较ChatGPT、Claude、Gemini、Grok的价格：月费、年费折算与API单价，可在普通方案与API价格之间切换或并排对比。'],
   news:['AI新闻｜新模型、AI眼镜与价格调整｜AI比较导航','ChatGPT、Claude、Gemini、Grok等的新模型发布、AI眼镜等设备和价格调整新闻，并标注即将发生的事项。'],
   guide:['AI选择指南｜低价入门、工作、开发者推荐｜AI比较导航','按用途推荐AI及其价格：低价入门、工作资料撰写、低价使用API的开发者。'],
+  diagnose:['最适合你的AI诊断｜6个问题选出ChatGPT·Claude·Gemini｜AI比较导航','回答用途、月费预算、必需功能、使用频率等6个问题，即可从ChatGPT、Claude、Gemini、Grok等中诊断最适合的AI与方案。免费，计算在浏览器内完成。'],
   features:['AI功能比较表｜17项对比ChatGPT·Claude·Gemini·Grok免费与付费｜AI比较导航','按价格、图像生成、语音对话、编程、日语支持等17项比较主流AI，并显示免费与付费差异，附官方来源。'],
   compare:['AI比较｜ChatGPT・Claude・Gemini最新更新（含重要度）｜AI比较导航','按时间由新到旧列出ChatGPT、Claude、Gemini、Grok、DeepSeek、Muse的更新，附1–3星重要度，并显示各AI价格方案。'],
   favorites:['收藏的AI｜AI比较导航','集中查看已收藏AI的最新更新与价格。'],
@@ -934,6 +1076,7 @@ const SEOP={
   pricing:['AI 요금 비교표({y}년 {m}월) ChatGPT·Claude·Gemini·Grok｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok 요금을 월·연 환산·API 단가까지 비교. 일반 요금제와 API 요금을 전환하거나 나란히 볼 수 있습니다.'],
   news:['AI 뉴스｜새 모델·AI 글래스·요금 변경｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok 등의 새 모델, AI 글래스 등 기기, 요금 변경 소식과 예정된 일정을 정리했습니다.'],
   guide:['AI 선택 가이드｜저렴하게 시작·업무·개발자 추천｜AI 비교 내비','목적별 추천 AI와 요금: 저렴하게 시작, 업무 문서 작성, 저렴한 API가 필요한 개발자.'],
+  diagnose:['나에게 맞는 AI 진단｜6문항으로 ChatGPT·Claude·Gemini 고르기｜AI 비교 내비','사용 목적, 월 예산, 필요한 기능, 빈도 등 6가지 질문에 답하면 ChatGPT·Claude·Gemini·Grok 등에서 맞는 AI와 요금제를 진단합니다. 무료이며 계산은 브라우저에서 이루어집니다.'],
   features:['AI 기능 비교표｜ChatGPT·Claude·Gemini·Grok 17개 항목 무료·유료 비교｜AI 비교 내비','요금, 이미지 생성, 음성 대화, 프로그래밍, 일본어 지원 등 17개 항목으로 주요 AI를 비교하고 무료·유료 차이를 공식 출처와 함께 보여 줍니다.'],
   compare:['AI 비교｜ChatGPT·Claude·Gemini 최신 업데이트(중요도 표시)｜AI 비교 내비','ChatGPT·Claude·Gemini·Grok·DeepSeek·Muse의 업데이트를 최신순으로, 별 1~3개 중요도와 요금제와 함께 보여 줍니다.'],
   favorites:['즐겨찾기 AI｜AI 비교 내비','즐겨찾기한 AI의 최신 업데이트와 요금을 모아 봅니다.'],
@@ -982,8 +1125,8 @@ function seo(){
  const ld=document.getElementById('ld');if(ld)ld.textContent=JSON.stringify(seoLd(curView,info));
 }
 
-const VIEWS=['home','compare','pricing','features','news','guide'];
-const SIMPLE=['pricing','features','news','guide'];
+const VIEWS=['home','compare','pricing','features','diagnose','news','guide'];
+const SIMPLE=['pricing','features','diagnose','news','guide'];
 function normPath(p){p=(p||'/').replace(/\/+$/,'');return p||'/'}
 function isAppPath(p){p=normPath(p);return p==='/'||p==='/home'||SIMPLE.includes(p.slice(1))||p==='/compare'||p==='/favorites'||/^\/ai\/[a-z0-9-]+$/.test(p)}
 function pathOf(view){
@@ -1055,7 +1198,7 @@ function search(q){
  $('#sres').innerHTML=[...r1,...r2].join('')||`<p style="margin:6px 4px;color:#5d5878">${u('notFound')}</p>`;
 }
 function pick(id){soon=null;cur=id;store.set('ai-pick',cur);chips();timeline();card()}
-function renderAll(){staticText();features();tiles();chips();itools();timeline();card();news();pricing();guide();rels();seo();$('#favn').textContent=favs.length;search($('#sq').value)}
+function renderAll(){staticText();dgForm();features();tiles();chips();itools();timeline();card();news();pricing();guide();rels();seo();$('#favn').textContent=favs.length;search($('#sq').value)}
 
 $('#lang').addEventListener('change',e=>{lang=e.target.value;store.set('ai-lang',lang);renderAll()});
 $('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;
@@ -1070,6 +1213,9 @@ $('#ftpick').addEventListener('change',e=>{const v=[...document.querySelectorAll
  if(v.length<2){$('#ftmsg').textContent=u('ftMin');e.target.checked=true;return}
  $('#ftmsg').textContent='';ftSel=v;features();syncUrl('features','replace')});
 $('#ftmode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b){ftMode=b.dataset.m;features();syncUrl('features','replace')}});
+$('#dgform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ dgShow({purpose:f.elements.purpose.value,budget:f.elements.budget.value,freq:f.elements.freq.value,use:f.elements.use.value,level:f.elements.level.value,feats:[...f.querySelectorAll('input[name=feat]:checked')].map(i=>i.value)})});
+$('#dgform').addEventListener('reset',()=>{setTimeout(()=>{$('#dgres').innerHTML=''},0)});
 $('#nf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ncat=b.dataset.c;news()}});
 $('#sbtn').addEventListener('click',()=>{const on=$('#sbar').classList.toggle('on');$('#sbtn').setAttribute('aria-expanded',on);if(on)$('#sq').focus()});
 $('#sq').addEventListener('input',e=>search(e.target.value));
